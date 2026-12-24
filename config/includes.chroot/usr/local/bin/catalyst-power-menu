@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+status=0
+set +e
+xmessage -center \
+    -buttons "Cancel:0,Restart:1,Shut down:2" \
+    -default Cancel \
+    "Power options"
+status=$?
+set -e
+
+case "$status" in
+    0) ;;
+    1) systemctl reboot ;;
+    2) systemctl poweroff ;;
+    *) exit "$status" ;;
+esac

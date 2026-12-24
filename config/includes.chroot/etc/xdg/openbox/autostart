@@ -1,0 +1,5 @@
+picom --config /etc/xdg/picom.conf --daemon
+tint2 &
+nm-applet &
+blueman-applet &
+exec /usr/local/bin/catalyst-kiosk-session

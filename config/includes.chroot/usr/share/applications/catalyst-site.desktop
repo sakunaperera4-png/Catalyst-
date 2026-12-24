@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Reload Website
+Comment=Reload the current kiosk page
+Exec=/usr/local/bin/catalyst-reload
+Icon=view-refresh
+Terminal=false
+Categories=Network;WebBrowser;

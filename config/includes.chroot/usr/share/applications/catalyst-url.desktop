@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Website URL
+Comment=Edit and save the kiosk website URL
+Exec=/usr/local/bin/catalyst-url-settings
+Icon=applications-internet
+Terminal=false
+Categories=Network;WebBrowser;

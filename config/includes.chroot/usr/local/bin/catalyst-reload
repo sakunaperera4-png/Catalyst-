@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+xdotool key --clearmodifiers ctrl+r

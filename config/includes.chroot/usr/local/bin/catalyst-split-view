@@ -1,0 +1,55 @@
+#!/bin/sh
+set -eu
+
+user_url_file="$HOME/.config/catalystos/kiosk-url"
+url_file=/etc/catalyst/kiosk-url
+[ ! -s "$user_url_file" ] || url_file="$user_url_file"
+url=$(cat "$url_file")
+
+geometry=$(xdotool getdisplaygeometry)
+width=${geometry%% *}
+height=${geometry#* }
+case "$width:$height" in
+    *[!0-9:]*|:*|*:) echo "Could not determine display dimensions." >&2; exit 1 ;;
+esac
+
+left_width=$((width / 2))
+right_width=$((width - left_width))
+
+existing_ids=$(wmctrl -l -x | awk 'tolower($4) ~ /chromium/ { print $1 }')
+set -- $existing_ids
+if [ "$#" -gt 1 ]; then
+    shift
+    for window_id do
+        wmctrl -i -c "$window_id"
+    done
+fi
+
+chromium \
+    --user-data-dir="$HOME/.config/catalystos/split-browser" \
+    --no-first-run \
+    --new-window \
+    --window-size="$right_width,$height" \
+    --window-position="$left_width,0" \
+    "$url" &
+
+attempt=0
+window_ids=
+while [ "$attempt" -lt 40 ]; do
+    window_ids=$(wmctrl -l -x | awk 'tolower($4) ~ /chromium/ { print $1 }')
+    set -- $window_ids
+    [ "$#" -ge 2 ] && break
+    attempt=$((attempt + 1))
+    sleep 0.25
+done
+
+set -- $window_ids
+if [ "$#" -lt 2 ]; then
+    echo "Could not open the second Chromium window for split view." >&2
+    exit 1
+fi
+
+wmctrl -i -r "$1" -b remove,fullscreen,maximized_vert,maximized_horz
+wmctrl -i -r "$1" -e "0,0,0,$left_width,$height"
+wmctrl -i -r "$2" -b remove,fullscreen,maximized_vert,maximized_horz
+wmctrl -i -r "$2" -e "0,$left_width,0,$right_width,$height"

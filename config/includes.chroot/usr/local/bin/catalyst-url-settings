@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+user_url_file="$HOME/.config/catalystos/kiosk-url"
+current_url=$(cat "$user_url_file" 2>/dev/null || cat /etc/catalyst/kiosk-url)
+
+if ! new_url=$(zenity --entry \
+    --title="Catalyst OS" \
+    --text="Kiosk website URL" \
+    --entry-text="$current_url"); then
+    exit 0
+fi
+
+case "$new_url" in
+    https://catalystos.ai.studio|https://catalystos.ai.studio/*) ;;
+    *)
+        zenity --error --title="Catalyst OS" \
+            --text="Only URLs on https://catalystos.ai.studio are allowed."
+        exit 1
+        ;;
+esac
+
+mkdir -p "$(dirname "$user_url_file")"
+umask 077
+temp_file=$(mktemp "${user_url_file}.XXXXXX")
+trap 'rm -f "$temp_file"' EXIT HUP INT TERM
+printf '%s\n' "$new_url" > "$temp_file"
+mv -f -- "$temp_file" "$user_url_file"
+
+xdotool key --clearmodifiers ctrl+l
+xdotool type --clearmodifiers --delay 1 "$new_url"
+xdotool key Return

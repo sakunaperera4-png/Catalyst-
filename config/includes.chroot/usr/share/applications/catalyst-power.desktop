@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Power
+Comment=Shut down or restart Catalyst OS
+Exec=/usr/local/bin/catalyst-power-menu
+Icon=system-shutdown
+Terminal=false
+Categories=System;

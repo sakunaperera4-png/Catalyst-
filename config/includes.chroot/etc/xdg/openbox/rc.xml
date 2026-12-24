@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <keyboard>
+    <keybind key="W-p">
+      <action name="Execute">
+        <command>/usr/local/bin/catalyst-power-menu</command>
+      </action>
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute">
+        <command>/usr/local/bin/catalyst-split-view</command>
+      </action>
+    </keybind>
+    <keybind key="W-u">
+      <action name="Execute">
+        <command>/usr/local/bin/catalyst-url-settings</command>
+      </action>
+    </keybind>
+    <keybind key="W-f">
+      <action name="Execute">
+        <command>wmctrl -r :ACTIVE: -b toggle,fullscreen</command>
+      </action>
+    </keybind>
+  </keyboard>
+</openbox_config>

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+xset s off
+xset -dpms
+xset s noblank
+unclutter --timeout 2 --hide-on-touch &
+
+user_url_file="$HOME/.config/catalystos/kiosk-url"
+mkdir -p "$(dirname "$user_url_file")"
+url_file=/etc/catalyst/kiosk-url
+[ ! -s "$user_url_file" ] || url_file="$user_url_file"
+
+while :; do
+    url=$(cat "$url_file")
+    chromium --user-data-dir="$HOME/.config/catalystos/chromium" \
+        --kiosk --no-first-run --disable-session-crashed-bubble "$url" &
+    browser_pid=$!
+    wait "$browser_pid" || :
+    sleep 2
+done

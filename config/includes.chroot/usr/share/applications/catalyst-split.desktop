@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Split View
+Comment=Open the kiosk website in a side-by-side Chromium window
+Exec=/usr/local/bin/catalyst-split-view
+Icon=preferences-system-windows
+Terminal=false
+Categories=Network;WebBrowser;
