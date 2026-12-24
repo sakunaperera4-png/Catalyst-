@@ -1,0 +1,10 @@
+{
+  "name": "Remix Remix Remix Soundbeats FOSS",
+  "description": "FOSS Remastered Car Music Player \u0026 YouTube Music Client with 3-column frosted-glass interface, synced lyrics, elastic scrubber, live wallpapers, car gestures, and browser extension version.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

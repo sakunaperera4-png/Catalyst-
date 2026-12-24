@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Material Clock</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;600;700&family=Nunito:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" />
+  <style>
+    /* Self-contained utility CSS (MV3 Chrome Extension CSP safe — zero external scripts) */
+    *, *::before, *::after { box-sizing: border-box; border-style: solid; border-width: 0; }
+    button, input { font: inherit; color: inherit; background: transparent; margin: 0; padding: 0; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-start { justify-content: flex-start; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; } .right-0 { right: 0; } .bottom-5 { bottom: 1.25rem; } .bottom-6 { bottom: 1.5rem; } .bottom-20 { bottom: 5rem; }
+    .top-1\/2 { top: 50%; } .left-0 { left: 0; } .left-1\/2 { left: 50%; }
+    .left-\[16px\] { left: 16px; } .left-\[230px\] { left: 230px; } .left-\[310px\] { left: 310px; }
+    .top-\[355px\] { top: 355px; } .-left-\[14px\] { left: -14px; }
+    .-mt-\[310px\] { margin-top: -310px; } .-ml-\[310px\] { margin-left: -310px; }
+    .-mt-\[230px\] { margin-top: -230px; } .-ml-\[230px\] { margin-left: -230px; }
+    .ml-6 { margin-left: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; } .pt-2 { padding-top: 0.5rem; }
+    .p-1 { padding: 0.25rem; } .p-1\.5 { padding: 0.375rem; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pl-4 { padding-left: 1rem; }
+    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .w-3 { width: 0.75rem; } .h-3 { height: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; } .h-3\.5 { height: 0.875rem; }
+    .w-4 { width: 1rem; } .h-4 { height: 1rem; }
+    .w-7 { width: 1.75rem; } .h-7 { height: 1.75rem; }
+    .w-8 { width: 2rem; } .h-8 { height: 2rem; }
+    .w-\[30px\] { width: 30px; }
+    .w-\[380px\] { width: 380px; } .h-\[620px\] { height: 620px; }
+    .w-\[460px\] { width: 460px; } .h-\[460px\] { height: 460px; }
+    .w-\[620px\] { width: 620px; }
+    .w-full { width: 100%; } .h-full { height: 100%; }
+    .w-screen { width: 100vw; } .h-screen { height: 100vh; }
+    .max-w-xs { max-width: 20rem; } .max-w-sm { max-width: 24rem; } .max-w-lg { max-width: 34rem; }
+    .z-0 { z-index: 0; } .z-\[1\] { z-index: 1; } .z-\[2\] { z-index: 2; } .z-\[3\] { z-index: 3; } .z-\[4\] { z-index: 4; } .z-\[5\] { z-index: 5; } .z-\[9\] { z-index: 9; } .z-10 { z-index: 10; } .z-20 { z-index: 20; } .z-30 { z-index: 30; } .z-40 { z-index: 40; } .z-50 { z-index: 50; } .z-\[100\] { z-index: 100; }
+    .overflow-hidden { overflow: hidden; } .overflow-y-auto { overflow-y: auto; }
+    .object-cover { object-fit: cover; }
+    .origin-bottom { transform-origin: bottom; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .scale-110 { transform: scale(1.1); }
+    .will-change-transform { will-change: transform; }
+    .pointer-events-none { pointer-events: none; } .pointer-events-auto { pointer-events: auto; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; }
+    .rounded { border-radius: 0.25rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; } .border-2 { border-width: 2px; } .border-0 { border-width: 0; }
+    .border-t { border-top-width: 1px; } .border-b { border-bottom-width: 1px; } .border-l { border-left-width: 1px; }
+    .border-white { border-color: #ffffff; }
+    .border-white\/10 { border-color: rgba(255,255,255,0.10); }
+    .border-white\/15 { border-color: rgba(255,255,255,0.15); }
+    .border-white\/20 { border-color: rgba(255,255,255,0.20); }
+    .border-white\/25 { border-color: rgba(255,255,255,0.25); }
+    .border-white\/30 { border-color: rgba(255,255,255,0.30); }
+    .border-white\/90 { border-color: rgba(255,255,255,0.90); }
+    .border-rose-400\/50 { border-color: rgba(251,113,133,0.50); }
+    .bg-transparent { background-color: transparent; }
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/\[0\.04\] { background-color: rgba(255,255,255,0.04); }
+    .bg-white\/5 { background-color: rgba(255,255,255,0.05); }
+    .bg-white\/10 { background-color: rgba(255,255,255,0.10); }
+    .bg-white\/15 { background-color: rgba(255,255,255,0.15); }
+    .bg-black\/50 { background-color: rgba(0,0,0,0.50); }
+    .bg-black\/65 { background-color: rgba(0,0,0,0.65); }
+    .bg-black\/70 { background-color: rgba(0,0,0,0.70); }
+    .bg-black\/75 { background-color: rgba(0,0,0,0.75); }
+    .bg-black\/85 { background-color: rgba(0,0,0,0.85); }
+    .bg-rose-500\/20 { background-color: rgba(244,63,94,0.20); }
+    .bg-\[\#030508\] { background-color: #030508; }
+    .bg-\[\#0b0f17\] { background-color: #0b0f17; }
+    .text-white { color: #ffffff; } .text-black { color: #000000; }
+    .text-white\/20 { color: rgba(255,255,255,0.20); }
+    .text-white\/60 { color: rgba(255,255,255,0.60); }
+    .text-white\/65 { color: rgba(255,255,255,0.65); }
+    .text-white\/70 { color: rgba(255,255,255,0.70); }
+    .text-white\/75 { color: rgba(255,255,255,0.75); }
+    .text-white\/80 { color: rgba(255,255,255,0.80); }
+    .text-white\/90 { color: rgba(255,255,255,0.90); }
+    .text-rose-200 { color: #fecdd3; }
+    .text-center { text-align: center; } .text-left { text-align: left; }
+    .text-\[9px\] { font-size: 9px; } .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .text-\[12px\] { font-size: 12px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-extralight { font-weight: 200; } .font-light { font-weight: 300; } .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .leading-none { line-height: 1; } .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; } .tracking-wider { letter-spacing: 0.05em; } .tracking-widest { letter-spacing: 0.1em; } .tracking-\[0\.2em\] { letter-spacing: 0.2em; } .tracking-\[0\.25em\] { letter-spacing: 0.25em; } .tracking-\[0\.35em\] { letter-spacing: 0.35em; }
+    .uppercase { text-transform: uppercase; }
+    .opacity-50 { opacity: 0.5; } .opacity-65 { opacity: 0.65; } .opacity-80 { opacity: 0.8; } .opacity-90 { opacity: 0.9; } .opacity-0 { opacity: 0; }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .backdrop-blur-xl { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+    .backdrop-blur-2xl { backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
+    .shadow-\[0_0_20px_rgba\(255\,255\,255\,0\.22\)\] { box-shadow: 0 0 20px rgba(255,255,255,0.22); }
+    .shadow-\[0_0_20px_rgba\(255\,255\,255\,0\.28\)\] { box-shadow: 0 0 20px rgba(255,255,255,0.28); }
+    .drop-shadow-\[0_4px_12px_rgba\(0\,0\,0\,0\.9\)\] { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.9)); }
+    .drop-shadow-\[0_4px_15px_rgba\(0\,0\,0\,0\.9\)\] { filter: drop-shadow(0 4px 15px rgba(0,0,0,0.9)); }
+    .transition { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-all { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-shadow { transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .duration-75 { transition-duration: 75ms; } .duration-300 { transition-duration: 300ms; } .duration-500 { transition-duration: 500ms; } .duration-700 { transition-duration: 700ms; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .hover\:bg-white:hover { background-color: #ffffff; }
+    .hover\:text-black:hover { color: #000000; }
+    .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+    .hover\:bg-white\/20:hover { background-color: rgba(255,255,255,0.20); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255,255,255,0.25); }
+    .hover\:bg-white\/90:hover { background-color: rgba(255,255,255,0.90); }
+    .hover\:border-white\/30:hover { border-color: rgba(255,255,255,0.30); }
+    .hover\:border-white\/35:hover { border-color: rgba(255,255,255,0.35); }
+    .hover\:border-white\/70:hover { border-color: rgba(255,255,255,0.70); }
+    .hover\:opacity-100:hover { opacity: 1; }
+    .hover\:text-rose-400:hover { color: #fb7185; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-white:focus { border-color: #ffffff; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:pl-12 { padding-left: 3rem; }
+      .sm\:ml-20 { margin-left: 5rem; }
+      .sm\:w-\[410px\] { width: 410px; }
+      .sm\:gap-3 { gap: 0.75rem; }
+    }
+
+    * { box-sizing: border-box; }
+    .use-custom-cursor, .use-custom-cursor * { cursor: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #030508;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .font-clock {
+      font-family: var(--clock-font, 'Rubik', 'Plus Jakarta Sans', sans-serif);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes breathe1 {
+      0%, 100% { opacity: 0.65; transform: scale(1) translate(-2%, -2%); }
+      50% { opacity: 0.95; transform: scale(1.12) translate(3%, 4%); }
+    }
+    @keyframes breathe2 {
+      0%, 100% { opacity: 0.85; transform: scale(1.08) translate(3%, 4%); }
+      50% { opacity: 0.5; transform: scale(0.96) translate(-3%, -2%); }
+    }
+    .glow-orb-1 {
+      animation: breathe1 var(--glow-dur-1, 10s) ease-in-out infinite;
+    }
+    .glow-orb-2 {
+      animation: breathe2 var(--glow-dur-2, 13s) ease-in-out infinite;
+    }
+
+    /* Custom minimalist range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsive scaling for the 620px precision dial on smaller screens */
+    #clock-stage-scale {
+      transform-origin: left center;
+    }
+    @media (max-width: 920px) {
+      #clock-stage-scale { transform: scale(0.75); }
+    }
+    @media (max-width: 640px) {
+      #clock-stage-scale { transform: scale(0.55); }
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="screensaver-root"
+    class="relative w-screen h-screen overflow-hidden bg-[#030508] text-white flex items-center justify-start transition-all duration-700"
+    style="background-size: cover; background-position: center;"
+  >
+    <!-- LIVE VIDEO WALLPAPER LAYER -->
+    <video id="live-wallpaper-video" class="hidden absolute inset-0 w-full h-full object-cover pointer-events-none z-0" autoplay loop playsinline crossorigin="anonymous"></video>
+    <!-- AMBIENT GLOW LAYER -->
+    <div id="glow-layer" class="absolute inset-0 pointer-events-none z-[1] overflow-hidden">
+      <div id="glow-orb-1" class="glow-orb-1 absolute inset-0 w-full h-full will-change-transform" style="filter: blur(60px);"></div>
+      <div id="glow-orb-2" class="glow-orb-2 absolute inset-0 w-full h-full will-change-transform" style="filter: blur(75px);"></div>
+    </div>
+
+    <!-- HEARTBEAT GLOW LAYER -->
+    <div id="heartbeat-glow" class="absolute inset-0 pointer-events-none z-[2] transition-opacity duration-75" style="opacity: 0;"></div>
+
+    <!-- BLUR & OVERLAY LAYER -->
+    <div id="overlay-layer" class="absolute inset-0 pointer-events-none z-[3] transition-all duration-500"></div>
+
+    <!-- MATERIAL FLUIDS CANVAS -->
+    <canvas id="fluid-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[4]"></canvas>
+
+    <!-- MOUSE GLOW LAYER -->
+    <div id="mouse-glow" class="fixed top-0 left-0 pointer-events-none z-[5] rounded-full will-change-transform" style="width: 360px; height: 360px; margin-left: -180px; margin-top: -180px; filter: blur(45px); opacity: 0;"></div>
+
+    <!-- CUSTOM CURSOR (ALL ELEMENTS) -->
+    <div id="custom-cursor" class="hidden fixed top-0 left-0 pointer-events-none z-[100] will-change-transform"></div>
+
+    <!-- PROCEDURAL PARTICLE FX CANVAS (Molecules, Electrons, Waves, etc.) -->
+    <canvas id="fx-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[9]"></canvas>
+
+    <!-- BOTTOM-MIDDLE SNOWBALL CANVAS -->
+    <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- ZEN MODE RESTORE PILL -->
+    <div id="zen-restore" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 items-center gap-2">
+      <button id="btn-zen-restore" type="button" class="px-3.5 py-2 rounded-full bg-black/70 hover:bg-white hover:text-black border border-white/30 text-white backdrop-blur-xl text-xs font-mono flex items-center gap-2 transition cursor-pointer shadow-lg opacity-50 hover:opacity-100">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>RESTORE UI (H)</span>
+      </button>
+    </div>
+
+    <!-- DRAGGABLE MAIN CLOCK STAGE -->
+    <div id="clock-drag-wrapper" class="relative z-20 flex items-center cursor-grab active:cursor-grabbing pl-4 sm:pl-12">
+      <div id="clock-stage-scale" class="flex items-center">
+        <!-- CLOCK UNIT -->
+        <div id="clock-hitbox" class="relative w-[380px] sm:w-[410px] h-[620px] flex items-center cursor-pointer" title="Click in Timer mode to Play/Pause • Double-click to configure Timer">
+          <!-- Axis Point -->
+          <div class="absolute top-1/2 left-0 -translate-y-1/2">
+
+
+            <!-- Outer Seconds Dial (620px) -->
+            <div id="outer-dial" class="absolute rounded-full w-[620px] h-[620px] -mt-[310px] -ml-[310px] pointer-events-none will-change-transform"></div>
+
+            <!-- Inner Minutes Dial (460px) -->
+            <div id="inner-dial" class="absolute rounded-full w-[460px] h-[460px] -mt-[230px] -ml-[230px] pointer-events-none will-change-transform opacity-90"></div>
+          </div>
+
+          <!-- HOUR DISPLAY -->
+          <div class="absolute left-[16px] flex items-baseline gap-2 pointer-events-none z-30">
+            <div id="hour-display" class="font-light tracking-tight leading-none font-clock drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]" style="font-size: 118px;">00</div>
+            <span id="ampm-display" class="text-[10px] font-mono font-semibold opacity-65 uppercase tracking-widest"></span>
+          </div>
+
+          <!-- MINUTE CAPSULE (aligned on inner minute ring at r = 230px, no seconds inside) -->
+          <div id="min-capsule" class="absolute left-[230px] -translate-x-1/2 flex items-center justify-center border border-white/90 rounded-full px-3.5 py-1.5 bg-white/[0.04] backdrop-blur-xl shadow-[0_0_20px_rgba(255,255,255,0.22)] pointer-events-none z-30 transition-shadow duration-75">
+            <div id="min-display" class="font-light leading-none font-clock" style="font-size: 46px;">00</div>
+          </div>
+
+          <!-- SECOND CAPSULE (aligned on outer seconds ring at r = 310px, showing passing second) -->
+          <div id="sec-capsule" class="absolute left-[310px] -translate-x-1/2 flex items-center justify-center border border-white/90 rounded-full px-2.5 py-1 bg-white/[0.04] backdrop-blur-xl shadow-[0_0_20px_rgba(255,255,255,0.28)] pointer-events-none z-30 transition-shadow duration-75">
+            <span id="sec-display" class="text-xl font-clock font-medium leading-none">00</span>
+          </div>
+
+          <!-- Timer Quick Controls (shown below capsules in Timer mode) -->
+          <div id="timer-quick-controls" class="hidden absolute left-[230px] -translate-x-1/2 top-[355px] items-center gap-1.5 pointer-events-auto z-30">
+            <button id="btn-timer-play" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white border border-white/30 transition cursor-pointer backdrop-blur-md shadow-md" title="Start / Pause Timer (Space)">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </button>
+            <button id="btn-timer-reset" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/25 text-white border border-white/30 transition cursor-pointer backdrop-blur-md shadow-md" title="Reset Timer ('R')">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE: DATE & DAY (no extra text under day) -->
+        <div class="ml-6 sm:ml-20 flex flex-col gap-2 z-20 select-none drop-shadow-[0_4px_15px_rgba(0,0,0,0.9)]">
+          <div id="date-display" class="tracking-[0.35em] opacity-80 uppercase font-clock" style="font-size: 13px;">-- --- ----</div>
+          <div id="day-display" class="font-light tracking-[0.25em] uppercase font-clock" style="font-size: 24px;">-------</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPACT BOTTOM DOCK (replaces removed header) -->
+    <div id="bottom-hud" class="absolute bottom-5 w-full flex items-center justify-center z-30 pointer-events-none px-4 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-mono text-white/90 bg-black/65 border border-white/20 px-4 py-2 rounded-full backdrop-blur-xl shadow-2xl pointer-events-auto">
+        <div id="focus-lock-pill" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-bold">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          <span>SITES BLOCKED</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
+          <span id="battery-label">95%</span>
+        </div>
+        <span class="text-white/20">|</span>
+        <button id="btn-mode-toggle" type="button" class="hover:text-white text-white/80 transition cursor-pointer font-semibold flex items-center gap-1" title="Switch Clock / Timer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+          <span id="mode-toggle-label">CLOCK</span>
+        </button>
+        <button id="btn-format-toggle" type="button" class="hover:text-white text-white/80 transition cursor-pointer font-semibold" title="Toggle 12h / 24h">
+          <span id="format-label">24H</span>
+        </button>
+        <span class="text-white/20">|</span>
+        <button id="btn-audio-quick" type="button" class="hover:text-white text-white/80 transition cursor-pointer flex items-center gap-1" title="Toggle Beat Sync / Local Song Play-Pause">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span id="audio-status-label">MUSIC OFF</span>
+        </button>
+        <label class="hover:text-white text-white/75 transition cursor-pointer flex items-center gap-1" title="Upload Local Song (MP3, WAV, OGG, M4A)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          <span class="hidden sm:inline">SONG</span>
+          <input id="quick-audio-upload" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <button id="btn-studio" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer flex items-center gap-1 font-semibold" title="Open Studio Settings ('C' / 'G')">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <span>STUDIO</span>
+        </button>
+        <button id="btn-reset-pos" type="button" class="p-1 text-white/70 hover:text-white transition cursor-pointer" title="Reset Position ('R')">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="btn-zen" type="button" class="p-1 text-white/70 hover:text-white transition cursor-pointer" title="Hide UI ('H')">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        </button>
+        <button id="btn-export-ext" type="button" class="p-1 text-white/70 hover:text-white transition cursor-pointer" title="Save as Chrome Extension (.zip)">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        </button>
+        <button id="btn-fullscreen" type="button" class="p-1 text-white/70 hover:text-white transition cursor-pointer" title="Fullscreen ('F')">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STUDIO SETTINGS DRAWER -->
+    <aside id="studio-drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-lg bg-black/88 backdrop-blur-2xl border-l border-white/15 z-40 flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+          <h2 class="text-sm font-mono font-bold tracking-[0.2em] uppercase">Clock Studio</h2>
+        </div>
+        <button id="btn-close-studio" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="grid grid-cols-7 gap-1.5 p-2.5 border-b border-white/10 bg-white/5 text-[11px] font-mono">
+        <button data-tab="clock" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">LINES</button>
+        <button data-tab="palette" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">COLOR</button>
+        <button data-tab="snow" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">SNOW</button>
+        <button data-tab="fx" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">FX</button>
+        <button data-tab="glow" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">GLOW</button>
+        <button data-tab="fluids" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">FLUID</button>
+        <button data-tab="wallpaper" class="studio-tab py-2 rounded-lg font-semibold transition cursor-pointer">WALL</button>
+      </div>
+
+      <!-- Studio Body -->
+      <div id="studio-body" class="flex-1 overflow-y-auto p-5 space-y-5 text-xs font-mono"></div>
+      <div class="p-4 border-t border-white/10 bg-white/5 flex items-center gap-2">
+        <button id="btn-studio-save-settings" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-mono font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+          <span>SAVE SETTINGS</span>
+        </button>
+        <button id="btn-studio-export-ext" type="button" class="flex-1 py-2.5 rounded-xl bg-white text-black font-mono font-bold text-xs hover:bg-white/90 transition cursor-pointer flex items-center justify-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span>SAVE AS CHROME EXTENSION (.ZIP)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- TIMER DURATION MODAL -->
+    <div id="timer-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md items-center justify-center p-4">
+      <div class="w-full max-w-xs rounded-2xl bg-[#0b0f17] border border-white/20 p-5 shadow-2xl space-y-4 font-mono">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold tracking-widest uppercase">Focus Timer</h3>
+          <button id="btn-close-timer-modal" type="button" class="text-white/60 hover:text-white cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="space-y-2">
+          <label for="timer-minutes-input" class="block text-[11px] text-white/70">Duration (minutes)</label>
+          <input id="timer-minutes-input" type="number" min="1" max="240" value="45" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white focus:outline-none focus:border-white" />
+          <div class="grid grid-cols-4 gap-1.5 pt-1">
+            <button type="button" data-preset-min="15" class="preset-min-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer">15m</button>
+            <button type="button" data-preset-min="25" class="preset-min-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer">25m</button>
+            <button type="button" data-preset-min="45" class="preset-min-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer">45m</button>
+            <button type="button" data-preset-min="60" class="preset-min-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer">60m</button>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="btn-apply-timer" type="button" class="flex-1 py-2 rounded-xl bg-white text-black font-bold text-xs hover:bg-white/90 transition cursor-pointer">Start Timer</button>
+          <button id="btn-switch-clock" type="button" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs hover:bg-white/20 transition cursor-pointer">Clock Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden audio element for local music file playback -->
+    <audio id="local-audio-player" class="hidden" loop crossorigin="anonymous"></audio>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black text-xs font-mono font-bold shadow-2xl pointer-events-none"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_PREFIX = 'pmc_html_v4_';
+      const saveSetting = (k, v) => { try { localStorage.setItem(STORAGE_PREFIX + k, JSON.stringify(v)); } catch {} };
+      const loadSetting = (k, fallback) => {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + k);
+          return raw !== null ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      };
+
+      const COLOR_PALETTES = [
+        { id: 'white', name: 'Pure Material White', hex: '#ffffff', secondary: '#cbd5e1' },
+        { id: 'cyan', name: 'Arctic Cyan', hex: '#22d3ee', secondary: '#38bdf8' },
+        { id: 'emerald', name: 'Emerald Pulse', hex: '#34d399', secondary: '#10b981' },
+        { id: 'amber', name: 'Solar Amber', hex: '#fbbf24', secondary: '#f97316' },
+        { id: 'rose', name: 'Neon Rose', hex: '#fb7185', secondary: '#ec4899' },
+        { id: 'violet', name: 'Cosmic Violet', hex: '#a78bfa', secondary: '#8b5cf6' },
+      ];
+
+      const GLOW_PRESETS = [
+        { id: 'multicolor-prism', name: 'Multicolor Spectrum', colors: ['#22d3ee', '#ec4899'], g1: 'radial-gradient(ellipse 65% 55% at 25% 30%, rgba(34,211,238,0.34) 0%, rgba(168,85,247,0.18) 50%, transparent 80%)', g2: 'radial-gradient(ellipse 65% 55% at 75% 70%, rgba(236,72,153,0.34) 0%, rgba(16,185,129,0.18) 50%, transparent 80%)' },
+        { id: 'aurora-fade', name: 'Arctic Aurora Fade', colors: ['#10b981', '#06b6d4'], g1: 'radial-gradient(ellipse 70% 60% at 20% 30%, rgba(16,185,129,0.35) 0%, rgba(6,182,212,0.15) 50%, transparent 80%)', g2: 'radial-gradient(ellipse 65% 55% at 80% 70%, rgba(6,182,212,0.30) 0%, rgba(16,185,129,0.10) 50%, transparent 80%)' },
+        { id: 'nebula-fade', name: 'Cosmic Nebula Fade', colors: ['#8b5cf6', '#ec4899'], g1: 'radial-gradient(ellipse 70% 60% at 30% 20%, rgba(139,92,246,0.38) 0%, rgba(236,72,153,0.15) 55%, transparent 80%)', g2: 'radial-gradient(ellipse 65% 60% at 70% 80%, rgba(236,72,153,0.30) 0%, rgba(99,102,241,0.12) 55%, transparent 80%)' },
+        { id: 'zen-fade', name: 'Pure White Zen Fade', colors: ['#ffffff', '#cbd5e1'], g1: 'radial-gradient(circle at 40% 40%, rgba(255,255,255,0.22) 0%, rgba(203,213,225,0.08) 50%, transparent 75%)', g2: 'radial-gradient(circle at 65% 65%, rgba(255,255,255,0.16) 0%, rgba(148,163,184,0.06) 50%, transparent 75%)' },
+        { id: 'solar-fade', name: 'Solar Horizon Fade', colors: ['#f59e0b', '#ef4444'], g1: 'radial-gradient(ellipse 70% 60% at 25% 75%, rgba(245,158,11,0.35) 0%, rgba(239,68,68,0.15) 55%, transparent 80%)', g2: 'radial-gradient(ellipse 60% 50% at 75% 25%, rgba(239,68,68,0.25) 0%, rgba(245,158,11,0.10) 50%, transparent 80%)' },
+        { id: 'quantum-fade', name: 'Quantum Cyan Fade', colors: ['#00f0ff', '#3b82f6'], g1: 'radial-gradient(ellipse 65% 55% at 35% 35%, rgba(0,240,255,0.35) 0%, rgba(59,130,246,0.15) 50%, transparent 80%)', g2: 'radial-gradient(ellipse 70% 60% at 70% 65%, rgba(59,130,246,0.30) 0%, rgba(0,240,255,0.10) 50%, transparent 80%)' },
+        { id: 'ocean-fade', name: 'Ocean Midnight Abyss', colors: ['#0284c7', '#0d9488'], g1: 'radial-gradient(ellipse 75% 65% at 20% 50%, rgba(2,132,199,0.35) 0%, rgba(13,148,136,0.15) 55%, transparent 80%)', g2: 'radial-gradient(ellipse 65% 55% at 80% 40%, rgba(13,148,136,0.30) 0%, rgba(2,132,199,0.12) 50%, transparent 80%)' },
+        { id: 'cyber-fade', name: 'Cyberpunk Dual Pulse', colors: ['#f43f5e', '#14b8a6'], g1: 'radial-gradient(ellipse 65% 60% at 25% 25%, rgba(244,63,94,0.35) 0%, rgba(20,184,166,0.12) 55%, transparent 80%)', g2: 'radial-gradient(ellipse 65% 60% at 75% 75%, rgba(20,184,166,0.32) 0%, rgba(244,63,94,0.12) 55%, transparent 80%)' },
+        { id: 'none', name: 'Zero Glow (Pure Void)', colors: ['#000000', '#111827'], g1: 'none', g2: 'none' },
+      ];
+
+      const LIGHT_4K_DAYLIGHT_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160"><defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="50%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#ecfdf5"/></linearGradient><radialGradient id="r" cx="28%" cy="22%" r="55%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/></radialGradient></defs><rect width="3840" height="2160" fill="url(#d)"/><rect width="3840" height="2160" fill="url(#r)"/><path d="M0 1600 Q960 1300 1920 1550 T3840 1420 L3840 2160 L0 2160 Z" fill="#cbd5e1" fill-opacity="0.35"/></svg>');
+
+      const WALLPAPERS = [
+        { id: 'minimal-void', name: 'Minimal Dark Void', url: '' },
+        { id: 'light-4k-daylight', name: '4K Pure Daylight Light', url: LIGHT_4K_DAYLIGHT_URL, isLight: true },
+        { id: 'minimal-slate', name: 'Minimal Slate', url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1920&auto=format&fit=crop' },
+        { id: 'astro', name: 'Deep Space Galaxy', url: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop' },
+        { id: 'nature', name: 'Dark Pine Woods', url: 'https://images.unsplash.com/photo-1511497584788-876761142271?q=80&w=1920&auto=format&fit=crop' },
+        { id: 'aurora', name: 'Arctic Aurora Night', url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=1920&auto=format&fit=crop' },
+      ];
+
+      const ANIM_PRESETS = [
+        { id: 'minimal-constellations', name: 'Constellation Mesh (Molecules)' },
+        { id: 'minimal-orbits', name: 'Orbital Atoms (Electrons)' },
+        { id: 'minimal-stardust', name: 'Minimal Star Dust' },
+        { id: 'minimal-waves', name: 'Harmonic Flow Waves' },
+        { id: 'minimal-rain', name: 'Zen Rain Droplets' },
+        { id: 'minimal-grid', name: 'Matrix Coordinate Grid' },
+        { id: 'minimal-ripples', name: 'Zen Water Ripples' },
+      ];
+
+      // STATE
+      const state = {
+        mode: loadSetting('mode', 'clock'),
+        timeFormat: loadSetting('timeFormat', '24h'),
+        timerMinutes: loadSetting('timerMinutes', 45),
+        timerRemaining: loadSetting('timerMinutes', 45) * 60,
+        isTimerRunning: false,
+        soundEnabled: loadSetting('soundEnabled', true),
+        isZen: false,
+        isStudioOpen: false,
+        activeTab: 'clock',
+        pos: loadSetting('pos', { x: 0, y: 0 }),
+        accentColor: loadSetting('accentColor', '#ffffff'),
+        cursorColor: loadSetting('cursorColor', 'multi'), // 'multi' | hex
+        bgPaletteColor: loadSetting('bgPaletteColor', 'multi'), // 'multi' | hex
+        clockFont: loadSetting('clockFont', "'Rubik', sans-serif"),
+        timeFontSize: loadSetting('timeFontSize', 118),
+        capsuleFontSize: loadSetting('capsuleFontSize', 46),
+        dateFontSize: loadSetting('dateFontSize', 13),
+        lineWidth: loadSetting('lineWidth', 2),
+        majorLen: loadSetting('majorLen', 18),
+        minorLen: loadSetting('minorLen', 9),
+        // Glow & Heartbeat & Mouse Glow
+        glowMode: loadSetting('glowMode', 'multicolor-prism'),
+        glowIntensity: loadSetting('glowIntensity', 85),
+        glowSpeed: loadSetting('glowSpeed', 1),
+        heartbeatEnabled: loadSetting('heartbeatEnabled', true),
+        heartbeatBpm: loadSetting('heartbeatBpm', 72),
+        heartbeatIntensity: loadSetting('heartbeatIntensity', 55),
+        mouseGlowEnabled: loadSetting('mouseGlowEnabled', true),
+        mouseGlowSize: loadSetting('mouseGlowSize', 360),
+        mouseGlowOpacity: loadSetting('mouseGlowOpacity', 45),
+        mouseGlowMulticolor: loadSetting('mouseGlowMulticolor', true),
+        cursorStyle: loadSetting('cursorStyle', 'celestial'),
+        blockedSites: loadSetting('blockedSites', ['youtube.com', 'instagram.com', 'tiktok.com', 'reddit.com', 'x.com', 'netflix.com']),
+        // Bottom-Middle Snowball Fountain
+        snowEnabled: loadSetting('snowEnabled', true),
+        snowCount: loadSetting('snowCount', 110),
+        snowSize: loadSetting('snowSize', 4),
+        snowSpeed: loadSetting('snowSpeed', 1.2),
+        snowSpread: loadSetting('snowSpread', 220),
+        // Material Fluids
+        fluidEnabled: loadSetting('fluidEnabled', true),
+        fluidMulticolor: loadSetting('fluidMulticolor', true),
+        waterWaveEnabled: loadSetting('waterWaveEnabled', true),
+        animActive: loadSetting('animActive', true),
+        animMode: loadSetting('animMode', 'minimal-constellations'),
+        animSpeed: loadSetting('animSpeed', 1),
+        particleDensity: loadSetting('particleDensity', 80),
+        fluidSpeed: loadSetting('fluidSpeed', 1.0),
+        fluidIntensity: loadSetting('fluidIntensity', 55),
+        // Audio Reactivity
+        audioMode: 'off', // 'off' | 'sim' | 'mic' | 'system' | 'file'
+        audioSensitivity: loadSetting('audioSensitivity', 1.4),
+        // Wallpaper & Tone
+        wallpaperUrl: loadSetting('wallpaperUrl', ''),
+        liveVideoUrl: '',
+        bgBlur: loadSetting('bgBlur', 0),
+        overlayOpacity: loadSetting('overlayOpacity', 65),
+        brightness: loadSetting('brightness', 100),
+        contrast: loadSetting('contrast', 100),
+      };
+
+      // DOM REFS
+      const rootEl = document.getElementById('screensaver-root');
+      const liveVideoEl = document.getElementById('live-wallpaper-video');
+      const glowLayer = document.getElementById('glow-layer');
+      const glowOrb1 = document.getElementById('glow-orb-1');
+      const glowOrb2 = document.getElementById('glow-orb-2');
+      const heartbeatGlow = document.getElementById('heartbeat-glow');
+      const overlayLayer = document.getElementById('overlay-layer');
+      const fluidCanvas = document.getElementById('fluid-canvas');
+      const mouseGlowEl = document.getElementById('mouse-glow');
+      const customCursorEl = document.getElementById('custom-cursor');
+      const focusLockPill = document.getElementById('focus-lock-pill');
+      const fxCanvas = document.getElementById('fx-canvas');
+      const canvas = document.getElementById('particle-canvas');
+      const dragWrapper = document.getElementById('clock-drag-wrapper');
+      const outerDial = document.getElementById('outer-dial');
+      const innerDial = document.getElementById('inner-dial');
+      const hourDisplay = document.getElementById('hour-display');
+      const minCapsule = document.getElementById('min-capsule');
+      const secCapsule = document.getElementById('sec-capsule');
+      const minDisplay = document.getElementById('min-display');
+      const secDisplay = document.getElementById('sec-display');
+      const ampmDisplay = document.getElementById('ampm-display');
+      const dateDisplay = document.getElementById('date-display');
+      const dayDisplay = document.getElementById('day-display');
+      const timerControls = document.getElementById('timer-quick-controls');
+      const modeToggleLabel = document.getElementById('mode-toggle-label');
+      const formatLabel = document.getElementById('format-label');
+      const audioStatusLabel = document.getElementById('audio-status-label');
+      const studioDrawer = document.getElementById('studio-drawer');
+      const studioBody = document.getElementById('studio-body');
+      const timerModal = document.getElementById('timer-modal');
+      const timerInput = document.getElementById('timer-minutes-input');
+      const bottomHud = document.getElementById('bottom-hud');
+      const zenRestore = document.getElementById('zen-restore');
+      const toastEl = document.getElementById('toast');
+      const localAudioPlayer = document.getElementById('local-audio-player');
+
+      let secNumberEls = [];
+      let minNumberEls = [];
+      let toastTimer = null;
+
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const n = parseInt(clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean, 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+      }
+
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.25, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 1.1);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 1.2);
+          });
+        } catch {}
+      }
+
+      // ======================================================================
+      // AUDIO REACTIVITY ENGINE (System Audio / Mic / Local File / Beat Sim)
+      // ======================================================================
+      let audioCtx = null;
+      let analyser = null;
+      let freqData = null;
+      let mediaStream = null;
+      let fileSourceNode = null;
+      let videoSourceNode = null;
+      let currentAudioLevel = 0; // smoothed 0..1
+
+      function stopLiveStreams() {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        if (!localAudioPlayer.paused) localAudioPlayer.pause();
+      }
+
+      async function connectMicAudio() {
+        try {
+          stopLiveStreams();
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('Microphone unavailable');
+          }
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          const src = audioCtx.createMediaStreamSource(mediaStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          state.audioMode = 'mic';
+          applyVisuals();
+          showToast('Mic Audio Sync Active');
+        } catch {
+          state.audioMode = 'sim';
+          applyVisuals();
+          showToast('Mic blocked — switched to Beat Simulator');
+        }
+      }
+
+      async function connectSystemAudio() {
+        try {
+          stopLiveStreams();
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+            throw new Error('System audio capture unavailable');
+          }
+          const rawStream = await navigator.mediaDevices.getDisplayMedia({
+            video: { displaySurface: 'browser' },
+            audio: true,
+            surfaceSwitching: 'exclude',
+          });
+          const audioTracks = rawStream.getAudioTracks();
+          // Immediately stop video track so only tab audio is captured
+          rawStream.getVideoTracks().forEach((t) => t.stop());
+          if (!audioTracks.length) {
+            throw new Error('No audio track shared');
+          }
+          mediaStream = new MediaStream(audioTracks);
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          const src = audioCtx.createMediaStreamSource(mediaStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          src.connect(analyser);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          state.audioMode = 'system';
+          applyVisuals();
+          showToast('System Audio Sync Active');
+        } catch {
+          state.audioMode = 'sim';
+          applyVisuals();
+          showToast('System audio unavailable — Beat Simulator active');
+        }
+      }
+
+      function connectVideoAudio() {
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (!videoSourceNode) {
+            videoSourceNode = audioCtx.createMediaElementSource(liveVideoEl);
+            analyser = analyser || audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            videoSourceNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+          }
+          state.audioMode = 'file';
+          applyVisuals();
+        } catch {
+          // Silently skip if video has no audio track or browser restricts it
+        }
+      }
+
+      function connectAudioFile(file) {
+        try {
+          stopLiveStreams();
+          const url = URL.createObjectURL(file);
+          localAudioPlayer.src = url;
+          try {
+            audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (!fileSourceNode) {
+              fileSourceNode = audioCtx.createMediaElementSource(localAudioPlayer);
+              analyser = analyser || audioCtx.createAnalyser();
+              analyser.fftSize = 256;
+              fileSourceNode.connect(analyser);
+              analyser.connect(audioCtx.destination);
+              freqData = new Uint8Array(analyser.frequencyBinCount);
+            }
+          } catch {
+            // Silently skip analyzer errors so music still plays
+          }
+          localAudioPlayer.play().catch(() => {});
+          state.audioMode = 'file';
+          applyVisuals();
+          showToast(`Playing: ${file.name}`);
+        } catch {
+          // Silently skip
+        }
+      }
+
+      function sampleAudioEnergy(ts) {
+        if (state.audioMode === 'off') {
+          currentAudioLevel *= 0.88;
+          return currentAudioLevel;
+        }
+        if (state.audioMode === 'sim') {
+          // Simulated rhythmic 120 BPM bass pulse + gentle melodic ripple
+          const beatPhase = (ts / 500) % 1;
+          const kick = Math.pow(Math.max(0, 1 - beatPhase * 2.4), 2);
+          const groove = 0.22 + 0.15 * Math.sin(ts * 0.004);
+          const target = Math.min(1, (kick * 0.75 + groove) * state.audioSensitivity * 0.7);
+          currentAudioLevel += (target - currentAudioLevel) * 0.25;
+          return currentAudioLevel;
+        }
+        if (analyser && freqData) {
+          analyser.getByteFrequencyData(freqData);
+          let bassSum = 0;
+          const bins = Math.min(18, freqData.length);
+          for (let i = 0; i < bins; i++) bassSum += freqData[i];
+          const raw = (bassSum / (bins * 255)) * state.audioSensitivity;
+          const clamped = Math.min(1, raw);
+          currentAudioLevel += (clamped - currentAudioLevel) * 0.3;
+          return currentAudioLevel;
+        }
+        return 0;
+      }
+
+      // ======================================================================
+      // BUILD RADIAL TICKS (tinted with active color palette)
+      // ======================================================================
+      function rebuildDials() {
+        const minorW = Math.max(1, Math.round(state.lineWidth * 0.75));
+        const outerOffset = state.majorLen + 8;
+        let outerHtml = '';
+        for (let i = 0; i < 60; i++) {
+          const isMajor = i % 5 === 0;
+          const angle = i * 6;
+          const num = i < 10 ? '0' + i : '' + i;
+          const w = isMajor ? state.lineWidth : minorW;
+          const len = isMajor ? state.majorLen : state.minorLen;
+          outerHtml += `
+            <div class="absolute top-0 left-1/2 origin-bottom pointer-events-none" style="width:${w}px;margin-left:-${w / 2}px;height:310px;transform:rotate(${angle}deg)">
+              <div class="w-full" style="background-color:${state.accentColor};height:${len}px;opacity:${isMajor ? 1 : 0.45}"></div>
+              <div class="sec-number-item absolute -left-[14px] w-[30px] text-center font-clock font-semibold select-none ${isMajor ? 'text-[12px]' : 'text-[9px]'}" data-index="${i}" style="color:${state.accentColor};top:${outerOffset}px;opacity:${isMajor ? 1 : 0.4}">${num}</div>
+            </div>`;
+        }
+        outerDial.innerHTML = outerHtml;
+        secNumberEls = Array.from(outerDial.querySelectorAll('.sec-number-item'));
+
+        const inMajor = Math.max(6, Math.round(state.majorLen * 0.8));
+        const inMinor = Math.max(3, Math.round(state.minorLen * 0.78));
+        const inOffset = inMajor + 7;
+        let innerHtml = '';
+        for (let i = 0; i < 60; i++) {
+          const isMajor = i % 5 === 0;
+          const angle = i * 6;
+          const num = i < 10 ? '0' + i : '' + i;
+          const w = isMajor ? state.lineWidth : minorW;
+          const len = isMajor ? inMajor : inMinor;
+          innerHtml += `
+            <div class="absolute top-0 left-1/2 origin-bottom pointer-events-none" style="width:${w}px;margin-left:-${w / 2}px;height:230px;transform:rotate(${angle}deg)">
+              <div class="w-full" style="background-color:${state.accentColor};height:${len}px;opacity:${isMajor ? 1 : 0.4}"></div>
+              <div class="min-number-item absolute -left-[14px] w-[30px] text-center font-clock font-semibold select-none" data-index="${i}" style="font-size:${isMajor ? 8 : 6.5}px;color:${state.accentColor};top:${inOffset}px;opacity:${isMajor ? 0.9 : 0.3}">${num}</div>
+            </div>`;
+        }
+        innerDial.innerHTML = innerHtml;
+        minNumberEls = Array.from(innerDial.querySelectorAll('.min-number-item'));
+      }
+
+      // APPLY VISUAL STYLES
+      function syncExtensionFocusBlock() {
+        const active = state.mode === 'timer' && state.isTimerRunning;
+        if (active) {
+          focusLockPill.classList.remove('hidden');
+          focusLockPill.classList.add('flex');
+        } else {
+          focusLockPill.classList.add('hidden');
+          focusLockPill.classList.remove('flex');
+        }
+        try {
+          if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+            chrome.runtime.sendMessage({
+              type: 'SET_FOCUS_BLOCK',
+              active,
+              sites: state.blockedSites,
+            });
+          }
+        } catch {}
+      }
+
+      function applyVisuals() {
+        const { r, g, b } = hexToRgb(state.accentColor);
+        dragWrapper.style.transform = `translate(${state.pos.x}px, ${state.pos.y}px)`;
+        document.documentElement.style.setProperty('--clock-font', state.clockFont);
+        hourDisplay.style.fontSize = `${state.timeFontSize}px`;
+        hourDisplay.style.color = state.accentColor;
+        minDisplay.style.fontSize = `${state.capsuleFontSize}px`;
+        minDisplay.style.color = state.accentColor;
+        secDisplay.style.color = state.accentColor;
+        ampmDisplay.style.color = state.accentColor;
+        dateDisplay.style.fontSize = `${state.dateFontSize}px`;
+        dateDisplay.style.color = state.accentColor;
+        dayDisplay.style.fontSize = `${Math.round(state.dateFontSize * 1.85)}px`;
+        dayDisplay.style.color = state.accentColor;
+
+        minCapsule.style.borderColor = `rgba(${r},${g},${b},0.9)`;
+        secCapsule.style.borderColor = `rgba(${r},${g},${b},0.9)`;
+
+        const preset = GLOW_PRESETS.find((gl) => gl.id === state.glowMode) || GLOW_PRESETS[0];
+        if (state.glowMode === 'none') {
+          glowLayer.classList.add('hidden');
+        } else {
+          glowLayer.classList.remove('hidden');
+          glowLayer.style.opacity = String(state.glowIntensity / 100);
+          if (state.bgPaletteColor !== 'multi') {
+            const bgRgb = hexToRgb(state.bgPaletteColor);
+            glowOrb1.style.background = `radial-gradient(ellipse 70% 60% at 25% 30%, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},0.36) 0%, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},0.12) 55%, transparent 80%)`;
+            glowOrb2.style.background = `radial-gradient(ellipse 65% 55% at 75% 70%, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},0.30) 0%, rgba(${bgRgb.r},${bgRgb.g},${bgRgb.b},0.10) 55%, transparent 80%)`;
+          } else {
+            glowOrb1.style.background = preset.g1;
+            glowOrb2.style.background = preset.g2;
+          }
+          glowOrb1.style.setProperty('--glow-dur-1', `${10 / state.glowSpeed}s`);
+          glowOrb2.style.setProperty('--glow-dur-2', `${13 / state.glowSpeed}s`);
+        }
+
+        // Mouse glow styling
+        mouseGlowEl.style.width = `${state.mouseGlowSize}px`;
+        mouseGlowEl.style.height = `${state.mouseGlowSize}px`;
+        mouseGlowEl.style.marginLeft = `${-state.mouseGlowSize / 2}px`;
+        mouseGlowEl.style.marginTop = `${-state.mouseGlowSize / 2}px`;
+        mouseGlowEl.style.background = `radial-gradient(circle, rgba(${r},${g},${b},0.55) 0%, rgba(${r},${g},${b},0.15) 45%, transparent 75%)`;
+
+        if (state.liveVideoUrl) {
+          rootEl.style.backgroundImage = 'none';
+          if (liveVideoEl.src !== state.liveVideoUrl) {
+            liveVideoEl.src = state.liveVideoUrl;
+            liveVideoEl.muted = false;
+            liveVideoEl.classList.remove('hidden');
+            liveVideoEl.play().then(() => {
+              connectVideoAudio();
+            }).catch(() => {
+              // If unmuted autoplay is blocked, fall back to muted silently
+              liveVideoEl.muted = true;
+              liveVideoEl.play().catch(() => {});
+            });
+          } else {
+            liveVideoEl.classList.remove('hidden');
+          }
+        } else {
+          if (liveVideoEl.src) {
+            liveVideoEl.pause();
+            liveVideoEl.removeAttribute('src');
+            liveVideoEl.load();
+          }
+          liveVideoEl.classList.add('hidden');
+          rootEl.style.backgroundImage = state.wallpaperUrl ? `url('${state.wallpaperUrl}')` : 'none';
+        }
+        rootEl.style.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%)`;
+        overlayLayer.style.backgroundColor = `rgba(3, 5, 8, ${state.overlayOpacity / 100})`;
+        overlayLayer.style.backdropFilter = state.bgBlur > 0 ? `blur(${state.bgBlur}px)` : 'none';
+        overlayLayer.style.webkitBackdropFilter = state.bgBlur > 0 ? `blur(${state.bgBlur}px)` : 'none';
+
+        fluidCanvas.style.display = state.fluidEnabled ? 'block' : 'none';
+        fxCanvas.style.display = state.animActive ? 'block' : 'none';
+        canvas.style.display = state.snowEnabled ? 'block' : 'none';
+
+        modeToggleLabel.textContent = state.mode === 'timer' ? 'TIMER' : 'CLOCK';
+        formatLabel.textContent = state.timeFormat.toUpperCase();
+        const audioLabels = { off: 'MUSIC OFF', sim: 'BEAT SIM', mic: 'MIC SYNC', system: 'SYS AUDIO', file: 'FILE SYNC' };
+        audioStatusLabel.textContent = audioLabels[state.audioMode] || 'MUSIC OFF';
+
+        if (state.mode === 'timer') {
+          timerControls.classList.remove('hidden');
+          timerControls.classList.add('flex');
+        } else {
+          timerControls.classList.add('hidden');
+          timerControls.classList.remove('flex');
+        }
+
+        if (state.cursorStyle === 'default') {
+          rootEl.classList.remove('use-custom-cursor');
+          customCursorEl.classList.add('hidden');
+        } else {
+          rootEl.classList.add('use-custom-cursor');
+          customCursorEl.classList.remove('hidden');
+        }
+
+        syncExtensionFocusBlock();
+      }
+
+      // ======================================================================
+      // MOUSE GLOW TRACKER
+      // ======================================================================
+      let mouseX = window.innerWidth * 0.5;
+      let mouseY = window.innerHeight * 0.5;
+      let smoothMouseX = mouseX;
+      let smoothMouseY = mouseY;
+      let mouseActive = false;
+
+      window.addEventListener('pointermove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        mouseActive = true;
+      });
+      window.addEventListener('pointerleave', () => { mouseActive = false; });
+
+      // ======================================================================
+      // BOTTOM-MIDDLE SNOWBALL FOUNTAIN + MATERIAL FLUIDS ENGINE
+      // ======================================================================
+      const fCtx = fluidCanvas.getContext('2d');
+      const fxCtx = fxCanvas.getContext('2d');
+      const sCtx = canvas.getContext('2d');
+      let snowballs = [];
+      let fxParticles = [];
+      let fluidT = 0;
+      let fxT = 0;
+
+      function createSnowball(randomY) {
+        const w = canvas.width || window.innerWidth;
+        const h = canvas.height || window.innerHeight;
+        const baseR = (Math.random() * 0.8 + 0.4) * state.snowSize;
+        const spreadOffset = (Math.random() - 0.5) * state.snowSpread;
+        return {
+          x: w * 0.5 + spreadOffset,
+          y: randomY ? Math.random() * h : h + baseR + Math.random() * 40,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: -(Math.random() * 1.8 + 1.1),
+          r: baseR,
+          alpha: Math.random() * 0.65 + 0.25,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: Math.random() * 0.04 + 0.015,
+        };
+      }
+
+      function initFxParticles() {
+        const w = fxCanvas.width || window.innerWidth;
+        const h = fxCanvas.height || window.innerHeight;
+        fxParticles = Array.from({ length: state.particleDensity }).map(() => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: (Math.random() - 0.5) * 0.9,
+          r: Math.random() * 1.8 + 0.6,
+          alpha: Math.random() * 0.6 + 0.25,
+          pulse: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function initCanvases() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        fluidCanvas.width = window.innerWidth;
+        fluidCanvas.height = window.innerHeight;
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+        snowballs = Array.from({ length: state.snowCount }, () => createSnowball(true));
+        initFxParticles();
+      }
+      window.addEventListener('resize', initCanvases);
+
+      const FLUID_MULTI_PALETTE = [
+        { r: 34, g: 211, b: 238 },  // cyan
+        { r: 168, g: 85, b: 247 },  // violet
+        { r: 236, g: 72, b: 153 },  // rose/magenta
+        { r: 16, g: 185, b: 129 },  // emerald
+      ];
+
+      function renderFluids(energy, rgb) {
+        if (!state.fluidEnabled || !fCtx) return;
+        const w = fluidCanvas.width;
+        const h = fluidCanvas.height;
+        const speedMult = state.fluidSpeed * (1 + energy * 1.6);
+        fluidT += 0.012 * speedMult;
+
+        fCtx.clearRect(0, 0, w, h);
+        fCtx.globalCompositeOperation = 'screen';
+
+        const alphaBase = (state.fluidIntensity / 100) * (0.28 + energy * 0.35);
+
+        // 4 organic flowing liquid plumes
+        for (let i = 0; i < 4; i++) {
+          const cx = w * (0.25 + i * 0.18) + Math.sin(fluidT * (0.7 + i * 0.2) + i) * (w * 0.12) + (smoothMouseX - w * 0.5) * 0.08;
+          const cy = h * (0.45 + Math.cos(fluidT * 0.6 + i * 1.5) * 0.22) + (smoothMouseY - h * 0.5) * 0.08;
+          const rad = Math.min(w, h) * (0.28 + 0.08 * Math.sin(fluidT + i) + energy * 0.12);
+
+          const bgRgb = state.bgPaletteColor === 'multi' ? null : hexToRgb(state.bgPaletteColor);
+          const c1 = (state.fluidMulticolor && state.bgPaletteColor === 'multi') ? FLUID_MULTI_PALETTE[i % FLUID_MULTI_PALETTE.length] : (bgRgb || rgb);
+          const c2 = (state.fluidMulticolor && state.bgPaletteColor === 'multi') ? FLUID_MULTI_PALETTE[(i + 1) % FLUID_MULTI_PALETTE.length] : (bgRgb || rgb);
+
+          const grad = fCtx.createRadialGradient(cx, cy, rad * 0.05, cx, cy, rad);
+          grad.addColorStop(0, `rgba(${c1.r}, ${c1.g}, ${c1.b}, ${alphaBase})`);
+          grad.addColorStop(0.5, `rgba(${c2.r}, ${c2.g}, ${c2.b}, ${alphaBase * 0.42})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+          fCtx.fillStyle = grad;
+          fCtx.beginPath();
+          fCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+
+        // Flowing bottom water wave (toggleable)
+        if (state.waterWaveEnabled) {
+          fCtx.beginPath();
+          fCtx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 24) {
+            const waveY = h - 70 - Math.sin(x * 0.005 + fluidT * 1.4) * (26 + energy * 45) - Math.cos(x * 0.009 - fluidT) * 16;
+            fCtx.lineTo(x, waveY);
+          }
+          fCtx.lineTo(w, h);
+          fCtx.closePath();
+          const useMultiWave = state.fluidMulticolor && state.bgPaletteColor === 'multi';
+          const waveGrad = useMultiWave
+            ? fCtx.createLinearGradient(0, h - 120, w, h)
+            : fCtx.createLinearGradient(0, h - 140, 0, h);
+          if (useMultiWave) {
+            waveGrad.addColorStop(0, `rgba(34, 211, 238, ${alphaBase * 0.55})`);
+            waveGrad.addColorStop(0.5, `rgba(168, 85, 247, ${alphaBase * 0.55})`);
+            waveGrad.addColorStop(1, `rgba(236, 72, 153, ${alphaBase * 0.55})`);
+          } else {
+            waveGrad.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0)`);
+            waveGrad.addColorStop(1, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alphaBase * 0.65})`);
+          }
+          fCtx.fillStyle = waveGrad;
+          fCtx.fill();
+        }
+        fCtx.globalCompositeOperation = 'source-over';
+      }
+
+      function renderFxLayer(energy, rgb) {
+        if (!state.animActive || !fxCtx) return;
+        const w = fxCanvas.width;
+        const h = fxCanvas.height;
+        const spd = state.animSpeed * (1 + energy * 1.2);
+        fxT += 0.015 * spd;
+        fxCtx.clearRect(0, 0, w, h);
+        const col = `rgb(${rgb.r},${rgb.g},${rgb.b})`;
+
+        if (state.animMode === 'minimal-waves') {
+          for (let k = 0; k < 5; k++) {
+            fxCtx.beginPath();
+            const baseH = h * (0.3 + (k / 5) * 0.4);
+            const amp = (30 + k * 12) * (1 + energy * 0.6);
+            const freq = 0.002 + k * 0.0006;
+            for (let x = 0; x <= w; x += 12) {
+              const y = baseH + Math.sin(x * freq + fxT * (1 + k * 0.3)) * amp * Math.cos(fxT * 0.5 + k);
+              if (x === 0) fxCtx.moveTo(x, y); else fxCtx.lineTo(x, y);
+            }
+            fxCtx.strokeStyle = col;
+            fxCtx.globalAlpha = 0.14 + (k / 5) * 0.16;
+            fxCtx.lineWidth = 1;
+            fxCtx.stroke();
+          }
+        } else if (state.animMode === 'minimal-orbits') {
+          const cx = w * 0.5, cy = h * 0.5;
+          for (let r = 1; r <= 6; r++) {
+            const rad = r * 110;
+            fxCtx.beginPath();
+            fxCtx.arc(cx, cy, rad, 0, Math.PI * 2);
+            fxCtx.strokeStyle = col;
+            fxCtx.globalAlpha = 0.1;
+            fxCtx.lineWidth = 1;
+            fxCtx.stroke();
+
+            const ang = fxT * (0.35 / r) + (r * Math.PI) / 3;
+            fxCtx.beginPath();
+            fxCtx.arc(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad, 3 + energy * 2, 0, Math.PI * 2);
+            fxCtx.fillStyle = col;
+            fxCtx.globalAlpha = 0.75;
+            fxCtx.fill();
+          }
+        } else if (state.animMode === 'minimal-rain') {
+          fxParticles.forEach((p) => {
+            p.y += (2.5 + p.r * 2) * spd;
+            p.x += Math.sin(fxT + p.pulse) * 0.3;
+            if (p.y > h) { p.y = -10; p.x = Math.random() * w; }
+            fxCtx.beginPath();
+            fxCtx.moveTo(p.x, p.y);
+            fxCtx.lineTo(p.x, p.y + 12 * p.r);
+            fxCtx.strokeStyle = col;
+            fxCtx.globalAlpha = p.alpha * 0.45;
+            fxCtx.lineWidth = 1;
+            fxCtx.stroke();
+          });
+        } else if (state.animMode === 'minimal-grid') {
+          const step = 80;
+          for (let gx = step; gx < w; gx += step) {
+            for (let gy = step; gy < h; gy += step) {
+              const d = Math.hypot(gx - w / 2, gy - h / 2);
+              const pulse = (Math.sin(fxT * 2 - d * 0.005) + 1) / 2;
+              fxCtx.beginPath();
+              fxCtx.arc(gx, gy, 1 + pulse * 1.5 + energy * 1.2, 0, Math.PI * 2);
+              fxCtx.fillStyle = col;
+              fxCtx.globalAlpha = 0.12 + pulse * 0.28;
+              fxCtx.fill();
+            }
+          }
+        } else if (state.animMode === 'minimal-ripples') {
+          const centers = [[0.3, 0.4], [0.7, 0.6], [0.5, 0.5]];
+          centers.forEach(([rx, ry], cIdx) => {
+            for (let r = 0; r < 4; r++) {
+              const phase = (fxT * 25 + r * 60 + cIdx * 40) % 280;
+              fxCtx.beginPath();
+              fxCtx.arc(w * rx, h * ry, phase, 0, Math.PI * 2);
+              fxCtx.strokeStyle = col;
+              fxCtx.globalAlpha = Math.max(0, 1 - phase / 280) * 0.28;
+              fxCtx.lineWidth = 1;
+              fxCtx.stroke();
+            }
+          });
+        } else {
+          fxParticles.forEach((p, idx) => {
+            p.x += p.vx * spd;
+            p.y += p.vy * spd;
+            p.pulse += 0.02;
+            if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+            if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.r * (1 + energy * 0.4), 0, Math.PI * 2);
+            fxCtx.fillStyle = col;
+            fxCtx.globalAlpha = Math.max(0.15, p.alpha * (0.8 + 0.2 * Math.sin(p.pulse)));
+            fxCtx.fill();
+
+            if (state.animMode === 'minimal-constellations') {
+              for (let j = idx + 1; j < fxParticles.length; j++) {
+                const p2 = fxParticles[j];
+                const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                if (dist < 95) {
+                  fxCtx.beginPath();
+                  fxCtx.moveTo(p.x, p.y);
+                  fxCtx.lineTo(p2.x, p2.y);
+                  fxCtx.strokeStyle = col;
+                  fxCtx.globalAlpha = (1 - dist / 95) * 0.22;
+                  fxCtx.lineWidth = 0.75;
+                  fxCtx.stroke();
+                }
+              }
+            }
+          });
+        }
+        fxCtx.globalAlpha = 1;
+      }
+
+      function renderSnowballs(energy, rgb) {
+        if (!state.snowEnabled || !sCtx) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        sCtx.clearRect(0, 0, w, h);
+
+        while (snowballs.length < state.snowCount) snowballs.push(createSnowball(false));
+        if (snowballs.length > state.snowCount) snowballs.length = state.snowCount;
+
+        const speedBoost = state.snowSpeed * (1 + energy * 2.4);
+
+        for (let i = 0; i < snowballs.length; i++) {
+          const p = snowballs[i];
+          p.wobble += p.wobbleSpeed;
+          p.y += p.vy * speedBoost;
+          p.x += (p.vx + Math.sin(p.wobble) * (0.6 + energy * 1.4)) * state.snowSpeed;
+
+          // Fade out near top, respawn at bottom-middle
+          if (p.y < -p.r * 2 || p.x < -50 || p.x > w + 50) {
+            snowballs[i] = createSnowball(false);
+            continue;
+          }
+
+          const heightRatio = Math.max(0, Math.min(1, p.y / h));
+          const fade = Math.min(1, heightRatio * 1.5) * p.alpha;
+          const rNow = p.r * (1 + energy * 0.75);
+
+          const grad = sCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rNow * 2.2);
+          grad.addColorStop(0, `rgba(255,255,255,${Math.min(1, fade + energy * 0.3)})`);
+          grad.addColorStop(0.45, `rgba(${rgb.r},${rgb.g},${rgb.b},${fade * 0.65})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+          sCtx.fillStyle = grad;
+          sCtx.beginPath();
+          sCtx.arc(p.x, p.y, rNow * 2.2, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+      }
+
+      // ======================================================================
+      // MAIN 60FPS ANIMATION LOOP (Clock + Heartbeat + Mouse + Snow + Fluids)
+      // ======================================================================
+      const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const DAYS = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+      let lastFrameTime = null;
+
+      function mainLoop(ts) {
+        const dt = lastFrameTime !== null ? (ts - lastFrameTime) / 1000 : 0;
+        lastFrameTime = ts;
+
+        const rgb = hexToRgb(state.accentColor);
+        const energy = sampleAudioEnergy(ts);
+
+        // 1. Clock / Timer update
+        let h, m, s, ms, ampm;
+        if (state.mode === 'timer') {
+          if (state.isTimerRunning && state.timerRemaining > 0) {
+            state.timerRemaining = Math.max(0, state.timerRemaining - dt);
+            if (state.timerRemaining === 0) {
+              state.isTimerRunning = false;
+              playChime();
+              showToast('Focus Timer Complete!');
+              applyVisuals();
+            }
+          }
+          const total = Math.ceil(state.timerRemaining);
+          h = Math.floor(total / 3600);
+          m = Math.floor((total % 3600) / 60);
+          s = total % 60;
+          ms = (state.timerRemaining % 1) * 1000;
+          ampm = state.isTimerRunning ? 'RUN' : 'PAUSE';
+          dateDisplay.textContent = `${state.timerMinutes} MIN SESSION`;
+          dayDisplay.textContent = 'FOCUS TIMER';
+        } else {
+          const now = new Date();
+          h = now.getHours();
+          m = now.getMinutes();
+          s = now.getSeconds();
+          ms = now.getMilliseconds();
+          ampm = '';
+          if (state.timeFormat === '12h') {
+            ampm = h >= 12 ? 'PM' : 'AM';
+            h = h % 12 || 12;
+          }
+          dateDisplay.textContent = `${now.getDate()} ${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+          dayDisplay.textContent = DAYS[now.getDay()];
+        }
+
+        const pad2 = (n) => String(n).padStart(2, '0');
+        hourDisplay.textContent = pad2(h);
+        minDisplay.textContent = pad2(m);
+        secDisplay.textContent = pad2(s);
+        ampmDisplay.textContent = ampm;
+
+        const exactSec = s + ms / 1000;
+        const secRot = 90 - exactSec * 6;
+        outerDial.style.transform = `rotate(${secRot}deg)`;
+
+        const minFrac = s === 59 ? Math.min(1, ms / 1000) : 0;
+        const minRot = 90 - (m + minFrac) * 6;
+        innerDial.style.transform = `rotate(${minRot}deg)`;
+
+        const angularDistFromRight = (deg) => {
+          const d = (((deg - 90) % 360) + 540) % 360 - 180;
+          return Math.abs(d);
+        };
+
+        for (let i = 0; i < secNumberEls.length; i++) {
+          const el = secNumberEls[i];
+          const baseRot = i * 6;
+          const totalRot = baseRot + secRot;
+          el.style.transform = `rotate(${-totalRot}deg)`;
+          const dist = angularDistFromRight(totalRot);
+          const baseOp = i === s ? 1 : (i % 5 === 0 ? 1 : 0.4);
+          // Hide ring numbers inside the second capsule area (~10 deg around 90 deg)
+          const capsuleMask = dist < 10 ? 0 : (dist < 16 ? (dist - 10) / 6 : 1);
+          el.style.textShadow = i === s ? `0 0 10px ${state.accentColor}` : '';
+          el.style.opacity = String(baseOp * capsuleMask);
+        }
+        for (let i = 0; i < minNumberEls.length; i++) {
+          const el = minNumberEls[i];
+          const baseRot = i * 6;
+          const totalRot = baseRot + minRot;
+          el.style.transform = `rotate(${-totalRot}deg)`;
+          const dist = angularDistFromRight(totalRot);
+          const baseOp = i === m ? 1 : (i % 5 === 0 ? 1 : 0.35);
+          // Hide ring numbers inside the minute capsule area (~14 deg around 90 deg)
+          const capsuleMask = dist < 14 ? 0 : (dist < 20 ? (dist - 14) / 6 : 1);
+          el.style.textShadow = i === m ? `0 0 10px ${state.accentColor}` : '';
+          el.style.opacity = String(baseOp * capsuleMask);
+        }
+
+        // 2. Heartbeat Glow ("lub-dub" double beat + optional audio boost)
+        if (state.heartbeatEnabled) {
+          const periodMs = 60000 / state.heartbeatBpm;
+          const phase = (ts % periodMs) / periodMs;
+          // Lub at 0.08, Dub at 0.24
+          const lub = Math.exp(-Math.pow((phase - 0.08) / 0.045, 2));
+          const dub = 0.72 * Math.exp(-Math.pow((phase - 0.24) / 0.055, 2));
+          const pulse = Math.min(1, Math.max(lub, dub) + energy * 0.55);
+          const strength = (state.heartbeatIntensity / 100) * pulse;
+
+          heartbeatGlow.style.opacity = String(strength);
+          heartbeatGlow.style.background = `radial-gradient(circle at 28% 50%, rgba(${rgb.r},${rgb.g},${rgb.b},${0.45 * strength}) 0%, rgba(${rgb.r},${rgb.g},${rgb.b},${0.14 * strength}) 38%, transparent 70%)`;
+          minCapsule.style.boxShadow = `0 0 ${18 + pulse * 26}px rgba(${rgb.r},${rgb.g},${rgb.b},${0.22 + strength * 0.5})`;
+          secCapsule.style.boxShadow = `0 0 ${16 + pulse * 24}px rgba(${rgb.r},${rgb.g},${rgb.b},${0.28 + strength * 0.55})`;
+        } else {
+          heartbeatGlow.style.opacity = '0';
+        }
+
+        // 3. Mouse Glow (supports Multicolor cycling) & Custom Cursor for all elements
+        smoothMouseX += (mouseX - smoothMouseX) * 0.16;
+        smoothMouseY += (mouseY - smoothMouseY) * 0.16;
+        const hue = (ts * 0.04) % 360;
+        const isCursorMulti = state.cursorColor === 'multi' || state.mouseGlowMulticolor;
+        const cursorCol = isCursorMulti ? `hsl(${hue}, 90%, 65%)` : state.cursorColor;
+
+        if (state.mouseGlowEnabled && mouseActive) {
+          mouseGlowEl.style.transform = `translate3d(${smoothMouseX}px, ${smoothMouseY}px, 0)`;
+          if (isCursorMulti) {
+            mouseGlowEl.style.background = `radial-gradient(circle, hsla(${hue},95%,62%,0.55) 0%, hsla(${(hue + 60) % 360},90%,58%,0.2) 48%, transparent 75%)`;
+          } else {
+            const cRgb = hexToRgb(state.cursorColor);
+            mouseGlowEl.style.background = `radial-gradient(circle, rgba(${cRgb.r},${cRgb.g},${cRgb.b},0.55) 0%, rgba(${cRgb.r},${cRgb.g},${cRgb.b},0.15) 45%, transparent 75%)`;
+          }
+          mouseGlowEl.style.opacity = String((state.mouseGlowOpacity / 100) * (1 + energy * 0.4));
+        } else {
+          mouseGlowEl.style.opacity = '0';
+        }
+
+        if (state.cursorStyle !== 'default' && mouseActive) {
+          customCursorEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+          if (state.cursorStyle === 'celestial') {
+            customCursorEl.innerHTML = `<div style="width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid ${cursorCol};border-radius:999px;box-shadow:0 0 12px ${cursorCol};display:flex;align-items:center;justify-content:center;"><div style="width:4px;height:4px;background:#fff;border-radius:999px;"></div></div>`;
+          } else if (state.cursorStyle === 'stealth') {
+            customCursorEl.innerHTML = `<div style="width:20px;height:20px;margin:-10px 0 0 -10px;position:relative;"><div style="position:absolute;left:9px;top:0;width:2px;height:20px;background:${cursorCol};"></div><div style="position:absolute;top:9px;left:0;width:20px;height:2px;background:${cursorCol};"></div></div>`;
+          } else if (state.cursorStyle === 'laser') {
+            customCursorEl.innerHTML = `<div style="width:10px;height:10px;margin:-5px 0 0 -5px;background:${cursorCol};border-radius:999px;box-shadow:0 0 16px ${cursorCol}, 0 0 4px #fff;"></div>`;
+          } else {
+            customCursorEl.innerHTML = `<div style="width:18px;height:18px;margin:-9px 0 0 -9px;background:radial-gradient(circle, #fff 15%, ${cursorCol} 65%, transparent 100%);border-radius:999px;box-shadow:0 0 14px ${cursorCol};"></div>`;
+          }
+        }
+
+        // 4. Material Fluids & Bottom-Middle Snowballs
+        renderFluids(energy, rgb);
+        renderFxLayer(energy, rgb);
+        renderSnowballs(energy, rgb);
+
+        requestAnimationFrame(mainLoop);
+      }
+
+      // DRAGGING
+      let dragging = false, dragStartX = 0, dragStartY = 0, origX = 0, origY = 0;
+      dragWrapper.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        origX = state.pos.x;
+        origY = state.pos.y;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        state.pos = { x: origX + (e.clientX - dragStartX), y: origY + (e.clientY - dragStartY) };
+        dragWrapper.style.transform = `translate(${state.pos.x}px, ${state.pos.y}px)`;
+      });
+      window.addEventListener('pointerup', () => {
+        if (dragging) {
+          dragging = false;
+          saveSetting('pos', state.pos);
+        }
+      });
+
+      // STUDIO DRAWER RENDERING
+      function renderSlider(id, label, val, min, max, step, unit) {
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-white/75">${label}</span>
+              <span class="text-white font-bold" id="${id}-val">${val}${unit}</span>
+            </div>
+            <input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}" />
+          </div>`;
+      }
+
+      function bindRange(id, key, unit, onUpdate) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          state[key] = Number(el.value);
+          const vEl = document.getElementById(id + '-val');
+          if (vEl) vEl.textContent = el.value + unit;
+          saveSetting(key, state[key]);
+          if (onUpdate) onUpdate();
+        });
+      }
+
+      function openStudio(tab) {
+        if (tab) state.activeTab = tab;
+        state.isStudioOpen = true;
+        studioDrawer.classList.remove('hidden');
+        studioDrawer.classList.add('flex');
+        renderStudio();
+      }
+
+      function closeStudio() {
+        state.isStudioOpen = false;
+        studioDrawer.classList.add('hidden');
+        studioDrawer.classList.remove('flex');
+      }
+
+      function renderStudio() {
+        document.querySelectorAll('.studio-tab').forEach((btn) => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.className = `studio-tab py-2 rounded-lg font-semibold transition cursor-pointer ${active ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`;
+        });
+
+        if (state.activeTab === 'clock') {
+          const fonts = [
+            { label: 'Rubik (Rounded)', val: "'Rubik', sans-serif" },
+            { label: 'Plus Jakarta', val: "'Plus Jakarta Sans', sans-serif" },
+            { label: 'Nunito (Soft)', val: "'Nunito', sans-serif" },
+            { label: 'Outfit (Clean)', val: "'Outfit', sans-serif" },
+          ];
+          studioBody.innerHTML = `
+            <div class="space-y-1.5">
+              <span class="text-[11px] text-white/75">Number Font</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${fonts.map((f) => `<button type="button" data-font="${f.val}" class="font-pick py-2 px-2 rounded-lg border text-[10px] font-semibold cursor-pointer ${state.clockFont === f.val ? 'bg-white text-black border-white' : 'bg-white/5 border-white/15 text-white/80 hover:border-white/35'}">${f.label}</button>`).join('')}
+              </div>
+            </div>
+            ${renderSlider('sl-time-fs', 'Hour Font Size', state.timeFontSize, 64, 170, 2, 'px')}
+            ${renderSlider('sl-cap-fs', 'Minute Capsule Size', state.capsuleFontSize, 24, 72, 2, 'px')}
+            ${renderSlider('sl-date-fs', 'Date Font Size', state.dateFontSize, 9, 24, 1, 'px')}
+            ${renderSlider('sl-line-w', 'Dial Line Width', state.lineWidth, 1, 5, 1, 'px')}
+            ${renderSlider('sl-major-l', 'Major Tick Length', state.majorLen, 8, 34, 1, 'px')}
+            ${renderSlider('sl-minor-l', 'Minor Tick Length', state.minorLen, 4, 20, 1, 'px')}
+            <button id="btn-reset-clock-style" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold cursor-pointer">Reset Typography &amp; Lines</button>
+          `;
+          studioBody.querySelectorAll('.font-pick').forEach((b) => b.addEventListener('click', () => {
+            state.clockFont = b.dataset.font;
+            saveSetting('clockFont', state.clockFont);
+            applyVisuals();
+            renderStudio();
+          }));
+          bindRange('sl-time-fs', 'timeFontSize', 'px', applyVisuals);
+          bindRange('sl-cap-fs', 'capsuleFontSize', 'px', applyVisuals);
+          bindRange('sl-date-fs', 'dateFontSize', 'px', applyVisuals);
+          bindRange('sl-line-w', 'lineWidth', 'px', () => { rebuildDials(); applyVisuals(); });
+          bindRange('sl-major-l', 'majorLen', 'px', () => { rebuildDials(); applyVisuals(); });
+          bindRange('sl-minor-l', 'minorLen', 'px', () => { rebuildDials(); applyVisuals(); });
+          document.getElementById('btn-reset-clock-style').addEventListener('click', () => {
+            Object.assign(state, { timeFontSize: 118, capsuleFontSize: 46, dateFontSize: 13, lineWidth: 2, majorLen: 18, minorLen: 9 });
+            ['timeFontSize', 'capsuleFontSize', 'dateFontSize', 'lineWidth', 'majorLen', 'minorLen'].forEach((k) => saveSetting(k, state[k]));
+            rebuildDials();
+            applyVisuals();
+            renderStudio();
+            showToast('Clock styling reset');
+          });
+        } else if (state.activeTab === 'palette') {
+          const swatchRow = (cls, current, allowMulti) => `
+            <div class="flex flex-wrap gap-2">
+              ${allowMulti ? `<button type="button" data-val="multi" class="${cls} px-2.5 py-1.5 rounded-lg border text-[10px] font-bold cursor-pointer ${current === 'multi' ? 'bg-white text-black border-white' : 'bg-white/5 border-white/20 text-white/80'}">MULTICOLOR</button>` : ''}
+              ${COLOR_PALETTES.map((p) => `<button type="button" data-val="${p.hex}" title="${p.name}" class="${cls} w-7 h-7 rounded-full border-2 transition cursor-pointer ${current.toLowerCase() === p.hex ? 'border-white scale-110' : 'border-white/25 hover:border-white/70'}" style="background:${p.hex}"></button>`).join('')}
+            </div>`;
+          studioBody.innerHTML = `
+            <div class="space-y-2.5 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="font-semibold">Clock &amp; Dial Palette</div>
+              ${swatchRow('clk-pal-pick', state.accentColor, false)}
+              <div class="flex items-center justify-between pt-1 text-[11px] text-white/70">
+                <span>Custom Clock Color</span>
+                <input id="custom-color-input" type="color" value="${state.accentColor}" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+              </div>
+            </div>
+            <div class="space-y-2.5 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="font-semibold">Cursor &amp; Mouse Glow Palette</div>
+              ${swatchRow('cur-pal-pick', state.cursorColor, true)}
+            </div>
+            <div class="space-y-2.5 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="font-semibold">Background &amp; Fluids Palette</div>
+              ${swatchRow('bg-pal-pick', state.bgPaletteColor, true)}
+            </div>
+          `;
+          studioBody.querySelectorAll('.clk-pal-pick').forEach((b) => b.addEventListener('click', () => {
+            state.accentColor = b.dataset.val;
+            saveSetting('accentColor', state.accentColor);
+            rebuildDials();
+            applyVisuals();
+            renderStudio();
+          }));
+          document.getElementById('custom-color-input').addEventListener('input', (e) => {
+            state.accentColor = e.target.value;
+            saveSetting('accentColor', state.accentColor);
+            rebuildDials();
+            applyVisuals();
+          });
+          studioBody.querySelectorAll('.cur-pal-pick').forEach((b) => b.addEventListener('click', () => {
+            state.cursorColor = b.dataset.val;
+            state.mouseGlowMulticolor = (b.dataset.val === 'multi');
+            saveSetting('cursorColor', state.cursorColor);
+            saveSetting('mouseGlowMulticolor', state.mouseGlowMulticolor);
+            applyVisuals();
+            renderStudio();
+          }));
+          studioBody.querySelectorAll('.bg-pal-pick').forEach((b) => b.addEventListener('click', () => {
+            state.bgPaletteColor = b.dataset.val;
+            state.fluidMulticolor = (b.dataset.val === 'multi');
+            saveSetting('bgPaletteColor', state.bgPaletteColor);
+            saveSetting('fluidMulticolor', state.fluidMulticolor);
+            applyVisuals();
+            renderStudio();
+          }));
+        } else if (state.activeTab === 'snow') {
+          studioBody.innerHTML = `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15">
+              <span class="font-semibold">Bottom-Middle Snowballs</span>
+              <button id="btn-toggle-snow" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.snowEnabled ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.snowEnabled ? 'ON' : 'OFF'}</button>
+            </div>
+            ${renderSlider('sl-snow-cnt', 'Quantity', state.snowCount, 20, 250, 10, '')}
+            ${renderSlider('sl-snow-sz', 'Snowball Size / Quality', state.snowSize, 1.5, 10, 0.5, 'px')}
+            ${renderSlider('sl-snow-spd', 'Rise Speed', state.snowSpeed, 0.3, 3, 0.1, 'x')}
+            ${renderSlider('sl-snow-spr', 'Bottom Fountain Width', state.snowSpread, 40, 700, 20, 'px')}
+            <div class="pt-2 border-t border-white/10 space-y-2">
+              <div class="text-[11px] font-bold text-white/80 uppercase tracking-wider">Music Reactivity</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btn-audio-sys" type="button" class="py-2 rounded-xl border text-[11px] font-semibold cursor-pointer ${state.audioMode === 'system' ? 'bg-white text-black border-white' : 'bg-white/10 border-white/15 hover:bg-white/20'}">System Audio</button>
+                <button id="btn-audio-mic" type="button" class="py-2 rounded-xl border text-[11px] font-semibold cursor-pointer ${state.audioMode === 'mic' ? 'bg-white text-black border-white' : 'bg-white/10 border-white/15 hover:bg-white/20'}">Microphone</button>
+                <button id="btn-audio-sim" type="button" class="py-2 rounded-xl border text-[11px] font-semibold cursor-pointer ${state.audioMode === 'sim' ? 'bg-white text-black border-white' : 'bg-white/10 border-white/15 hover:bg-white/20'}">Beat Simulator</button>
+                <button id="btn-audio-off" type="button" class="py-2 rounded-xl border text-[11px] font-semibold cursor-pointer ${state.audioMode === 'off' ? 'bg-white text-black border-white' : 'bg-white/10 border-white/15 hover:bg-white/20'}">Off</button>
+              </div>
+              <label class="block w-full text-center py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold cursor-pointer">
+                Load Music File (MP3/WAV)
+                <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+              </label>
+              ${renderSlider('sl-audio-sens', 'Music Sensitivity', state.audioSensitivity, 0.5, 3, 0.1, 'x')}
+            </div>
+          `;
+          document.getElementById('btn-toggle-snow').addEventListener('click', () => {
+            state.snowEnabled = !state.snowEnabled;
+            saveSetting('snowEnabled', state.snowEnabled);
+            applyVisuals();
+            renderStudio();
+          });
+          bindRange('sl-snow-cnt', 'snowCount', '');
+          bindRange('sl-snow-sz', 'snowSize', 'px');
+          bindRange('sl-snow-spd', 'snowSpeed', 'x');
+          bindRange('sl-snow-spr', 'snowSpread', 'px');
+          bindRange('sl-audio-sens', 'audioSensitivity', 'x');
+          document.getElementById('btn-audio-sys').addEventListener('click', async () => { await connectSystemAudio(); renderStudio(); });
+          document.getElementById('btn-audio-mic').addEventListener('click', async () => { await connectMicAudio(); renderStudio(); });
+          document.getElementById('btn-audio-sim').addEventListener('click', () => {
+            stopLiveStreams();
+            state.audioMode = 'sim';
+            applyVisuals();
+            renderStudio();
+          });
+          document.getElementById('btn-audio-off').addEventListener('click', () => {
+            stopLiveStreams();
+            state.audioMode = 'off';
+            applyVisuals();
+            renderStudio();
+          });
+          document.getElementById('audio-file-input').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) { connectAudioFile(file); renderStudio(); }
+          });
+        } else if (state.activeTab === 'glow') {
+          studioBody.innerHTML = `
+            <div class="space-y-3 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">Heartbeat Glow</span>
+                <button id="btn-toggle-hb" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.heartbeatEnabled ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.heartbeatEnabled ? 'ON' : 'OFF'}</button>
+              </div>
+              ${renderSlider('sl-hb-bpm', 'Heart Rate', state.heartbeatBpm, 40, 160, 2, ' BPM')}
+              ${renderSlider('sl-hb-int', 'Heartbeat Intensity', state.heartbeatIntensity, 10, 100, 5, '%')}
+            </div>
+            <div class="space-y-3 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold">Mouse Glow</span>
+                <button id="btn-toggle-mg" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.mouseGlowEnabled ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.mouseGlowEnabled ? 'ON' : 'OFF'}</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/75">Multicolor Cursor Glow</span>
+                <button id="btn-toggle-mg-multi" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.mouseGlowMulticolor ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.mouseGlowMulticolor ? 'ON' : 'OFF'}</button>
+              </div>
+              <div class="space-y-1.5">
+                <span class="text-[11px] text-white/75">Cursor Style (All Elements)</span>
+                <div class="grid grid-cols-3 gap-1">
+                  ${['celestial', 'stealth', 'laser', 'glow-dot', 'default'].map((cs) => `<button type="button" data-cs="${cs}" class="cs-pick py-1.5 rounded-lg border text-[10px] font-semibold uppercase cursor-pointer ${state.cursorStyle === cs ? 'bg-white text-black border-white' : 'bg-white/5 border-white/15 text-white/75'}">${cs}</button>`).join('')}
+                </div>
+              </div>
+              ${renderSlider('sl-mg-sz', 'Mouse Glow Radius', state.mouseGlowSize, 150, 650, 10, 'px')}
+              ${renderSlider('sl-mg-op', 'Mouse Glow Opacity', state.mouseGlowOpacity, 10, 100, 5, '%')}
+            </div>
+            <div class="space-y-2.5 p-3 rounded-xl bg-white/5 border border-white/15">
+              <div class="font-semibold">Pomodoro Site &amp; App Blocker</div>
+              <div class="flex gap-1.5">
+                <input id="block-site-input" type="text" placeholder="e.g. youtube.com" class="flex-1 rounded-lg bg-black/50 border border-white/20 px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-white" />
+                <button id="btn-add-block-site" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-black font-bold text-[10px] cursor-pointer">ADD</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${state.blockedSites.map((s) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px]">${s}<button type="button" data-rm-site="${s}" class="rm-site-btn text-white/60 hover:text-rose-400 cursor-pointer">×</button></span>`).join('')}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold text-white/80 uppercase">Ambient Background Glow</div>
+              ${GLOW_PRESETS.map((g) => `
+                <button type="button" data-glow="${g.id}" class="glow-pick w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition cursor-pointer ${state.glowMode === g.id ? 'bg-white/15 border-white' : 'bg-white/5 border-white/10 hover:border-white/30'}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-4 h-4 rounded-full border border-white/30" style="background: linear-gradient(135deg, ${g.colors[0]}, ${g.colors[1]})"></span>
+                    <span class="font-semibold">${g.name}</span>
+                  </div>
+                </button>`).join('')}
+            </div>
+            ${renderSlider('sl-glow-int', 'Ambient Intensity', state.glowIntensity, 0, 100, 5, '%')}
+          `;
+          document.getElementById('btn-toggle-hb').addEventListener('click', () => {
+            state.heartbeatEnabled = !state.heartbeatEnabled;
+            saveSetting('heartbeatEnabled', state.heartbeatEnabled);
+            renderStudio();
+          });
+          bindRange('sl-hb-bpm', 'heartbeatBpm', ' BPM');
+          bindRange('sl-hb-int', 'heartbeatIntensity', '%');
+          document.getElementById('btn-toggle-mg').addEventListener('click', () => {
+            state.mouseGlowEnabled = !state.mouseGlowEnabled;
+            saveSetting('mouseGlowEnabled', state.mouseGlowEnabled);
+            renderStudio();
+          });
+          document.getElementById('btn-toggle-mg-multi').addEventListener('click', () => {
+            state.mouseGlowMulticolor = !state.mouseGlowMulticolor;
+            saveSetting('mouseGlowMulticolor', state.mouseGlowMulticolor);
+            applyVisuals();
+            renderStudio();
+          });
+          studioBody.querySelectorAll('.cs-pick').forEach((b) => b.addEventListener('click', () => {
+            state.cursorStyle = b.dataset.cs;
+            saveSetting('cursorStyle', state.cursorStyle);
+            applyVisuals();
+            renderStudio();
+          }));
+          document.getElementById('btn-add-block-site').addEventListener('click', () => {
+            const inp = document.getElementById('block-site-input');
+            const domain = inp.value.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+            if (domain && !state.blockedSites.includes(domain)) {
+              state.blockedSites.push(domain);
+              saveSetting('blockedSites', state.blockedSites);
+              syncExtensionFocusBlock();
+              renderStudio();
+            }
+          });
+          studioBody.querySelectorAll('.rm-site-btn').forEach((b) => b.addEventListener('click', () => {
+            state.blockedSites = state.blockedSites.filter((s) => s !== b.dataset.rmSite);
+            saveSetting('blockedSites', state.blockedSites);
+            syncExtensionFocusBlock();
+            renderStudio();
+          }));
+          bindRange('sl-mg-sz', 'mouseGlowSize', 'px', applyVisuals);
+          bindRange('sl-mg-op', 'mouseGlowOpacity', '%', applyVisuals);
+          studioBody.querySelectorAll('.glow-pick').forEach((b) => b.addEventListener('click', () => {
+            state.glowMode = b.dataset.glow;
+            saveSetting('glowMode', state.glowMode);
+            applyVisuals();
+            renderStudio();
+          }));
+          bindRange('sl-glow-int', 'glowIntensity', '%', applyVisuals);
+        } else if (state.activeTab === 'fx') {
+          studioBody.innerHTML = `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15">
+              <span class="font-semibold">Particle &amp; Atom FX</span>
+              <button id="btn-toggle-anim" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.animActive ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.animActive ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="space-y-2">
+              ${ANIM_PRESETS.map((a) => `
+                <button type="button" data-anim="${a.id}" class="anim-pick w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition cursor-pointer ${state.animMode === a.id ? 'bg-white/15 border-white' : 'bg-white/5 border-white/10 hover:border-white/30'}">
+                  <span class="font-semibold">${a.name}</span>
+                  ${state.animMode === a.id ? '<span class="text-[10px]">ACTIVE</span>' : ''}
+                </button>`).join('')}
+            </div>
+            ${renderSlider('sl-anim-spd', 'Motion Speed', state.animSpeed, 0.2, 3, 0.1, 'x')}
+            ${renderSlider('sl-anim-den', 'Particle Density', state.particleDensity, 20, 200, 10, '')}
+          `;
+          document.getElementById('btn-toggle-anim').addEventListener('click', () => {
+            state.animActive = !state.animActive;
+            saveSetting('animActive', state.animActive);
+            applyVisuals();
+            renderStudio();
+          });
+          studioBody.querySelectorAll('.anim-pick').forEach((b) => b.addEventListener('click', () => {
+            state.animMode = b.dataset.anim;
+            saveSetting('animMode', state.animMode);
+            renderStudio();
+          }));
+          bindRange('sl-anim-spd', 'animSpeed', 'x');
+          bindRange('sl-anim-den', 'particleDensity', '', initFxParticles);
+        } else if (state.activeTab === 'fluids') {
+          studioBody.innerHTML = `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15">
+              <span class="font-semibold">Material Fluids</span>
+              <button id="btn-toggle-fluid" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.fluidEnabled ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.fluidEnabled ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15">
+              <span class="font-semibold">Multicolor Fluids</span>
+              <button id="btn-toggle-multicolor-fluid" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.fluidMulticolor ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.fluidMulticolor ? 'ON' : 'OFF'}</button>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/15">
+              <span class="font-semibold">Bottom Water Wave</span>
+              <button id="btn-toggle-water" type="button" class="px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${state.waterWaveEnabled ? 'bg-white text-black' : 'bg-white/10 text-white'}">${state.waterWaveEnabled ? 'ON' : 'OFF'}</button>
+            </div>
+            ${renderSlider('sl-fl-spd', 'Fluid Flow Speed', state.fluidSpeed, 0.2, 3, 0.1, 'x')}
+            ${renderSlider('sl-fl-int', 'Fluid Density / Glow', state.fluidIntensity, 10, 100, 5, '%')}
+            <p class="text-[11px] text-white/60 leading-relaxed">
+              Toggle the bottom water wave independently from the ambient fluid plumes.
+            </p>
+          `;
+          document.getElementById('btn-toggle-fluid').addEventListener('click', () => {
+            state.fluidEnabled = !state.fluidEnabled;
+            saveSetting('fluidEnabled', state.fluidEnabled);
+            applyVisuals();
+            renderStudio();
+          });
+          document.getElementById('btn-toggle-multicolor-fluid').addEventListener('click', () => {
+            state.fluidMulticolor = !state.fluidMulticolor;
+            saveSetting('fluidMulticolor', state.fluidMulticolor);
+            renderStudio();
+          });
+          document.getElementById('btn-toggle-water').addEventListener('click', () => {
+            state.waterWaveEnabled = !state.waterWaveEnabled;
+            saveSetting('waterWaveEnabled', state.waterWaveEnabled);
+            renderStudio();
+          });
+          bindRange('sl-fl-spd', 'fluidSpeed', 'x');
+          bindRange('sl-fl-int', 'fluidIntensity', '%');
+        } else if (state.activeTab === 'wallpaper') {
+          studioBody.innerHTML = `
+            <div class="space-y-2">
+              ${WALLPAPERS.map((w) => `
+                <button type="button" data-wall="${w.url}" class="wall-pick w-full flex items-center justify-between p-2.5 rounded-xl border text-left transition cursor-pointer ${state.wallpaperUrl === w.url ? 'bg-white/15 border-white' : 'bg-white/5 border-white/10 hover:border-white/30'}">
+                  <span class="font-semibold">${w.name}</span>
+                  ${state.wallpaperUrl === w.url ? '<span class="text-[10px]">ACTIVE</span>' : ''}
+                </button>`).join('')}
+            </div>
+            <label class="block w-full text-center py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-semibold cursor-pointer">
+              Upload Photo / GIF / Live Video
+              <input id="wall-upload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" />
+            </label>
+            ${renderSlider('sl-blur', 'Backdrop Blur', state.bgBlur, 0, 30, 1, 'px')}
+            ${renderSlider('sl-ov', 'Dark Overlay', state.overlayOpacity, 0, 95, 5, '%')}
+            ${renderSlider('sl-bright', 'Brightness', state.brightness, 40, 140, 5, '%')}
+            ${renderSlider('sl-contrast', 'Contrast', state.contrast, 60, 150, 5, '%')}
+          `;
+          studioBody.querySelectorAll('.wall-pick').forEach((b) => b.addEventListener('click', () => {
+            if (state.liveVideoUrl) {
+              URL.revokeObjectURL(state.liveVideoUrl);
+              state.liveVideoUrl = '';
+            }
+            state.wallpaperUrl = b.dataset.wall;
+            const meta = WALLPAPERS.find((w) => w.url === state.wallpaperUrl);
+            if (meta && meta.isLight) {
+              state.overlayOpacity = 5;
+              state.accentColor = '#0f172a';
+              saveSetting('overlayOpacity', state.overlayOpacity);
+              saveSetting('accentColor', state.accentColor);
+              rebuildDials();
+            }
+            saveSetting('wallpaperUrl', state.wallpaperUrl);
+            applyVisuals();
+            renderStudio();
+          }));
+          document.getElementById('wall-upload').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (file.type.startsWith('video/')) {
+              if (state.liveVideoUrl) URL.revokeObjectURL(state.liveVideoUrl);
+              state.liveVideoUrl = URL.createObjectURL(file);
+              state.wallpaperUrl = '';
+              applyVisuals();
+              renderStudio();
+              showToast('Live video wallpaper applied');
+              return;
+            }
+            if (state.liveVideoUrl) {
+              URL.revokeObjectURL(state.liveVideoUrl);
+              state.liveVideoUrl = '';
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.wallpaperUrl = String(reader.result);
+              saveSetting('wallpaperUrl', state.wallpaperUrl);
+              applyVisuals();
+              renderStudio();
+              showToast('Custom wallpaper applied');
+            };
+            reader.readAsDataURL(file);
+          });
+          bindRange('sl-blur', 'bgBlur', 'px', applyVisuals);
+          bindRange('sl-ov', 'overlayOpacity', '%', applyVisuals);
+          bindRange('sl-bright', 'brightness', '%', applyVisuals);
+          bindRange('sl-contrast', 'contrast', '%', applyVisuals);
+        }
+      }
+
+      // EVENT LISTENERS
+      document.querySelectorAll('.studio-tab').forEach((btn) => {
+        btn.addEventListener('click', () => openStudio(btn.dataset.tab));
+      });
+      document.getElementById('btn-studio').addEventListener('click', () => state.isStudioOpen ? closeStudio() : openStudio());
+      document.getElementById('btn-close-studio').addEventListener('click', closeStudio);
+
+      document.getElementById('quick-audio-upload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          connectAudioFile(file);
+          if (state.isStudioOpen && state.activeTab === 'snow') renderStudio();
+        }
+      });
+
+      document.getElementById('btn-audio-quick').addEventListener('click', () => {
+        if (state.audioMode === 'file') {
+          if (state.liveVideoUrl && !localAudioPlayer.src) {
+            liveVideoEl.muted = !liveVideoEl.muted;
+            showToast(liveVideoEl.muted ? 'Video Audio Muted' : 'Video Audio On');
+          } else if (localAudioPlayer.paused) {
+            localAudioPlayer.play().catch(() => {});
+            showToast('Song Resumed');
+          } else {
+            localAudioPlayer.pause();
+            showToast('Song Paused');
+          }
+        } else if (state.audioMode === 'off') {
+          state.audioMode = 'sim';
+          showToast('Beat Simulator Active (Click SONG to upload MP3/WAV)');
+        } else {
+          stopLiveStreams();
+          state.audioMode = 'off';
+          showToast('Music Sync Off');
+        }
+        applyVisuals();
+        if (state.isStudioOpen && state.activeTab === 'snow') renderStudio();
+      });
+
+      document.getElementById('btn-reset-pos').addEventListener('click', () => {
+        state.pos = { x: 0, y: 0 };
+        saveSetting('pos', state.pos);
+        applyVisuals();
+        showToast('Clock Position Centered');
+      });
+
+      function setZen(val) {
+        state.isZen = val;
+        if (val) {
+          bottomHud.classList.add('opacity-0', 'pointer-events-none');
+          zenRestore.classList.remove('hidden');
+          zenRestore.classList.add('flex');
+          closeStudio();
+        } else {
+          bottomHud.classList.remove('opacity-0', 'pointer-events-none');
+          zenRestore.classList.add('hidden');
+          zenRestore.classList.remove('flex');
+        }
+      }
+      document.getElementById('btn-zen').addEventListener('click', () => { setZen(true); showToast('Zen Mode enabled (Press H to restore)'); });
+      document.getElementById('btn-zen-restore').addEventListener('click', () => setZen(false));
+
+      document.getElementById('btn-fullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      document.getElementById('btn-format-toggle').addEventListener('click', () => {
+        state.timeFormat = state.timeFormat === '24h' ? '12h' : '24h';
+        saveSetting('timeFormat', state.timeFormat);
+        applyVisuals();
+      });
+
+      function toggleTimer() {
+        if (state.mode !== 'timer') return;
+        state.isTimerRunning = !state.isTimerRunning;
+        applyVisuals();
+      }
+      function resetTimer() {
+        state.isTimerRunning = false;
+        state.timerRemaining = state.timerMinutes * 60;
+        applyVisuals();
+        showToast('Timer Reset');
+      }
+
+      document.getElementById('btn-timer-play').addEventListener('click', (e) => { e.stopPropagation(); toggleTimer(); });
+      document.getElementById('btn-timer-reset').addEventListener('click', (e) => { e.stopPropagation(); resetTimer(); });
+
+      document.getElementById('btn-mode-toggle').addEventListener('click', () => {
+        if (state.mode === 'clock') {
+          timerInput.value = state.timerMinutes;
+          timerModal.classList.remove('hidden');
+          timerModal.classList.add('flex');
+        } else {
+          state.mode = 'clock';
+          state.isTimerRunning = false;
+          saveSetting('mode', 'clock');
+          applyVisuals();
+        }
+      });
+
+      document.getElementById('clock-hitbox').addEventListener('dblclick', () => {
+        timerInput.value = state.timerMinutes;
+        timerModal.classList.remove('hidden');
+        timerModal.classList.add('flex');
+      });
+      document.getElementById('clock-hitbox').addEventListener('click', () => {
+        if (state.mode === 'timer') toggleTimer();
+      });
+
+      document.getElementById('btn-close-timer-modal').addEventListener('click', () => {
+        timerModal.classList.add('hidden');
+        timerModal.classList.remove('flex');
+      });
+      document.querySelectorAll('.preset-min-btn').forEach((b) => {
+        b.addEventListener('click', () => { timerInput.value = b.dataset.presetMin; });
+      });
+      document.getElementById('btn-apply-timer').addEventListener('click', () => {
+        const mins = Math.max(1, Math.min(240, parseInt(timerInput.value, 10) || 45));
+        state.timerMinutes = mins;
+        state.timerRemaining = mins * 60;
+        state.mode = 'timer';
+        state.isTimerRunning = true;
+        saveSetting('timerMinutes', mins);
+        saveSetting('mode', 'timer');
+        timerModal.classList.add('hidden');
+        timerModal.classList.remove('flex');
+        applyVisuals();
+        showToast(`Focus Timer started (${mins}m)`);
+      });
+      document.getElementById('btn-switch-clock').addEventListener('click', () => {
+        state.mode = 'clock';
+        state.isTimerRunning = false;
+        saveSetting('mode', 'clock');
+        timerModal.classList.add('hidden');
+        timerModal.classList.remove('flex');
+        applyVisuals();
+      });
+
+      // KEYBOARD SHORTCUTS
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') return;
+        const k = e.key.toLowerCase();
+        if (k === 'h') setZen(!state.isZen);
+        else if (k === 'c') openStudio('clock');
+        else if (k === 'g') openStudio('glow');
+        else if (k === 'f') document.getElementById('btn-fullscreen').click();
+        else if (k === 'r') {
+          if (state.mode === 'timer') resetTimer();
+          else document.getElementById('btn-reset-pos').click();
+        } else if (e.code === 'Space' && state.mode === 'timer') {
+          e.preventDefault();
+          toggleTimer();
+        } else if (e.key === 'Escape') {
+          closeStudio();
+          timerModal.classList.add('hidden');
+          timerModal.classList.remove('flex');
+        }
+      });
+
+      // BATTERY API
+      if (navigator.getBattery) {
+        navigator.getBattery().then((bat) => {
+          const updateBat = () => {
+            document.getElementById('battery-label').textContent = Math.round(bat.level * 100) + '%' + (bat.charging ? ' ⚡' : '');
+          };
+          updateBat();
+          bat.addEventListener('levelchange', updateBat);
+          bat.addEventListener('chargingchange', updateBat);
+        }).catch(() => {});
+      }
+
+      // PURE-JS ZIP EXPORTER (Save HTML as Chrome Extension .zip)
+      const crcTable = (() => {
+        const t = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          t[i] = c >>> 0;
+        }
+        return t;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZipBlob(entries) {
+        const enc = new TextEncoder();
+        const locals = [];
+        const centrals = [];
+        let offset = 0;
+
+        entries.forEach(({ name, content }) => {
+          const nameBytes = enc.encode(name);
+          const dataBytes = enc.encode(content);
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+
+          locals.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centrals.push(ch);
+
+          offset += lh.length + dataBytes.length;
+        });
+
+        const centralSize = centrals.reduce((a, b) => a + b.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+
+        return new Blob([...locals, ...centrals, eocd], { type: 'application/zip' });
+      }
+
+      function exportExtensionZip() {
+        const manifest = JSON.stringify({
+          manifest_version: 3,
+          name: 'Precision Material Clock & Focus Blocker',
+          version: '1.0.0',
+          description: 'Precision Material Clock home & new-tab screensaver with multicolor fluids, music-reactive snowballs, and Pomodoro site blocker.',
+          chrome_url_overrides: { newtab: 'index.html' },
+          action: { default_title: 'Open Precision Material Clock' },
+          permissions: ['storage', 'declarativeNetRequest', 'tabs'],
+          host_permissions: ['<all_urls>'],
+          background: { service_worker: 'background.js' },
+        }, null, 2);
+
+        const backgroundJs = [
+          'async function updateBlockRules(active, sites) {',
+          '  const existing = await chrome.declarativeNetRequest.getDynamicRules();',
+          '  const removeRuleIds = existing.map((r) => r.id);',
+          '  const addRules = [];',
+          '  if (active && Array.isArray(sites)) {',
+          '    sites.forEach((site, idx) => {',
+          '      const clean = String(site || "").trim().toLowerCase();',
+          '      if (!clean) return;',
+          '      addRules.push({',
+          '        id: idx + 1,',
+          '        priority: 1,',
+          '        action: { type: "redirect", redirect: { extensionPath: "/blocked.html" } },',
+          '        condition: { urlFilter: "||" + clean, resourceTypes: ["main_frame"] }',
+          '      });',
+          '    });',
+          '  }',
+          '  await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds, addRules });',
+          '}',
+          'chrome.runtime.onMessage.addListener((msg) => {',
+          '  if (msg && msg.type === "SET_FOCUS_BLOCK") updateBlockRules(Boolean(msg.active), msg.sites || []);',
+          '});',
+          'chrome.action.onClicked.addListener(() => {',
+          '  chrome.tabs.create({ url: chrome.runtime.getURL("index.html") });',
+          '});',
+        ].join('\n');
+
+        const blockedHtml = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Focus Lock Active</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#030508;color:#fff;font-family:system-ui,sans-serif;text-align:center}a{display:inline-block;margin-top:16px;padding:10px 20px;border-radius:999px;background:#fff;color:#000;text-decoration:none;font-weight:600}</style></head><body><div><h1>Focus Lock Active</h1><p>Blocked during your Pomodoro session.</p><a href="index.html">Return to Clock</a></div></body></html>';
+
+        const docClone = document.documentElement.cloneNode(true);
+        const cOuter = docClone.querySelector('#outer-dial'); if (cOuter) cOuter.innerHTML = '';
+        const cInner = docClone.querySelector('#inner-dial'); if (cInner) cInner.innerHTML = '';
+        const cStudio = docClone.querySelector('#studio-drawer'); if (cStudio) { cStudio.classList.add('hidden'); cStudio.classList.remove('flex'); }
+        const cStudioBody = docClone.querySelector('#studio-body'); if (cStudioBody) cStudioBody.innerHTML = '';
+        const cToast = docClone.querySelector('#toast'); if (cToast) cToast.classList.add('hidden');
+        const indexHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+        const blob = buildZipBlob([
+          { name: 'manifest.json', content: manifest },
+          { name: 'background.js', content: backgroundJs },
+          { name: 'blocked.html', content: blockedHtml },
+          { name: 'index.html', content: indexHtml },
+        ]);
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'precision-material-clock-extension.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Extension ZIP downloaded!');
+      }
+
+      document.getElementById('btn-export-ext').addEventListener('click', exportExtensionZip);
+      document.getElementById('btn-studio-export-ext').addEventListener('click', exportExtensionZip);
+      document.getElementById('btn-studio-save-settings').addEventListener('click', () => {
+        Object.keys(state).forEach((k) => {
+          if (k !== 'isStudioOpen' && k !== 'isZen' && k !== 'liveVideoUrl') {
+            saveSetting(k, state[k]);
+          }
+        });
+        try {
+          const snap = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const lk = localStorage.key(i);
+            if (lk && lk.startsWith(STORAGE_PREFIX)) snap[lk] = localStorage.getItem(lk);
+          }
+          localStorage.setItem('semii_pmc_saved_backup_v1', JSON.stringify(snap));
+        } catch {}
+        showToast('All Clock Studio settings saved!');
+      });
+
+      // INIT
+      rebuildDials();
+      applyVisuals();
+      initCanvases();
+      requestAnimationFrame(mainLoop);
+    })();
+  </script>
+</body>
+</html>
